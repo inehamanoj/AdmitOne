@@ -81,4 +81,32 @@ describe('POST /api/auth/register', () => {
     const userCount = await testPrisma.user.count();
     expect(userCount).toBe(0);
   });
+
+  it('rejects a duplicate email with 409 CONFLICT', async () => {
+    const firstResponse = await request(app).post('/api/auth/register').send({
+      name: 'First',
+      email: 'dup@example.com',
+      password: 'longenough1',
+    });
+    expect(firstResponse.status).toBe(201);
+
+    const secondResponse = await request(app).post('/api/auth/register').send({
+      name: 'Second',
+      email: 'dup@example.com',
+      password: 'longenough1',
+    });
+
+    expect(secondResponse.status).toBe(409);
+    expect(secondResponse.body).toEqual({
+      error: {
+        code: 'CONFLICT',
+        message: expect.any(String),
+      },
+    });
+
+    const userCount = await testPrisma.user.count({
+      where: { email: 'dup@example.com' },
+    });
+    expect(userCount).toBe(1);
+  });
 });
