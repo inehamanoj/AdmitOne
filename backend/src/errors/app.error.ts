@@ -39,3 +39,12 @@ export class UnauthorizedError extends AppError {
     super(401, 'UNAUTHORIZED', message);
   }
 }
+
+/**
+ * Error raised when an authenticated user lacks permission for an action.
+ */
+export class ForbiddenError extends AppError {
+  constructor(message: string) {
+    super(403, 'FORBIDDEN', message);
+  }
+}
