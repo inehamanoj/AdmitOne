@@ -93,6 +93,9 @@ Notes:
 
 ## 5. API contract (implement exactly, do not rename or add routes casually)
 
+### Health
+- `GET /api/health`: public liveness check, returns `200` `{ "status": "ok" }`
+
 ### Auth
 - `POST /api/auth/register`: public
 - `POST /api/auth/login`: public, returns JWT
