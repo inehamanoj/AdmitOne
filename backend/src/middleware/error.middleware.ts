@@ -1,5 +1,9 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AppError } from '../errors/app.error';
+import { AppError, ValidationError } from '../errors/app.error';
+
+function isMalformedJsonError(err: unknown): boolean {
+  return err instanceof SyntaxError && 'type' in err && err.type === 'entity.parse.failed';
+}
 
 /**
  * Central Express error handler mapping AppError instances to JSON error responses.
@@ -13,11 +17,15 @@ export function errorHandler(
 ): void {
   void _next;
 
-  if (err instanceof AppError) {
-    res.status(err.statusCode).json({
+  const resolvedError = isMalformedJsonError(err)
+    ? new ValidationError('Malformed JSON request body')
+    : err;
+
+  if (resolvedError instanceof AppError) {
+    res.status(resolvedError.statusCode).json({
       error: {
-        code: err.code,
-        message: err.message,
+        code: resolvedError.code,
+        message: resolvedError.message,
       },
     });
     return;
