@@ -15,6 +15,13 @@ enum Role {
   ADMIN
 }
 
+enum EventCategory {
+  CONCERT
+  CONFERENCE
+  SPORTS
+  THEATRE
+}
+
 model User {
   id           String   @id @default(uuid())
   name         String
@@ -22,4 +29,17 @@ model User {
   passwordHash String
   role         Role     @default(USER)
   createdAt    DateTime @default(now())
+}
+
+model Event {
+  id             String        @id @default(cuid())
+  code           String        @unique
+  name           String
+  venue          String
+  category       EventCategory
+  dateTime       DateTime
+  price          Int
+  seatsAvailable Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }

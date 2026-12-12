@@ -13,5 +13,6 @@ const adapter = new PrismaPg({ connectionString: testDatabaseUrl });
 export const testPrisma = new PrismaClient({ adapter });
 
 export async function resetDatabase(): Promise<void> {
+  await testPrisma.event.deleteMany();
   await testPrisma.user.deleteMany();
 }
