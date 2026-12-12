@@ -25,4 +25,23 @@ describe('POST /api/auth/register', () => {
     expect(response.body).not.toHaveProperty('passwordHash');
     expect(response.body).not.toHaveProperty('password');
   });
+
+  it('rejects registration with an invalid email and returns 400', async () => {
+    const response = await request(app).post('/api/auth/register').send({
+      name: 'Test',
+      email: 'not-an-email',
+      password: 'longenough1',
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      error: {
+        code: expect.stringMatching(/\S+/),
+        message: expect.stringMatching(/\S+/),
+      },
+    });
+
+    const userCount = await testPrisma.user.count();
+    expect(userCount).toBe(0);
+  });
 });
