@@ -93,7 +93,7 @@ Notes:
 
 ## 5. API contract (implement exactly, do not rename or add routes casually)
 
-### Health
+### Health (public)
 - `GET /api/health`: public liveness check, returns `200` `{ "status": "ok" }`
 
 ### Auth
@@ -137,6 +137,7 @@ Use one consistent shape: `{ "error": { "code": "STRING_CODE", "message": "Human
 7. **Upcoming list.** `GET /api/events` returns only events in the future.
 8. **Concurrency safety.** Booking and cancelling must run inside a **database transaction** with an atomic seat update (for example a conditional `updateMany` where `seatsAvailable >= tickets`, or a row lock). Two simultaneous bookings must never oversell. Add a test for this.
 9. **Admin vs user.** Admin-only endpoints return 403 for normal users. Role comes from the token/DB, never from the request body. Registration must not let a user self-assign `ADMIN`.
+10. **Password.** Must be a string of at least 8 characters. Empty or missing passwords are rejected with 400 VALIDATION_ERROR. Passwords are never returned or logged.
 
 ---
 
