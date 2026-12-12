@@ -44,4 +44,22 @@ describe('POST /api/auth/register', () => {
     const userCount = await testPrisma.user.count();
     expect(userCount).toBe(0);
   });
+
+  it('rejects a malformed JSON body with 400 VALIDATION_ERROR', async () => {
+    const response = await request(app)
+      .post('/api/auth/register')
+      .set('Content-Type', 'application/json')
+      .send('{ name: ');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: expect.any(String),
+      },
+    });
+
+    const userCount = await testPrisma.user.count();
+    expect(userCount).toBe(0);
+  });
 });
