@@ -62,4 +62,23 @@ describe('POST /api/auth/register', () => {
     const userCount = await testPrisma.user.count();
     expect(userCount).toBe(0);
   });
+
+  it('rejects a password shorter than 8 characters with 400 VALIDATION_ERROR', async () => {
+    const response = await request(app).post('/api/auth/register').send({
+      name: 'Test',
+      email: 'short@example.com',
+      password: 'short7c',
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: expect.any(String),
+      },
+    });
+
+    const userCount = await testPrisma.user.count();
+    expect(userCount).toBe(0);
+  });
 });
