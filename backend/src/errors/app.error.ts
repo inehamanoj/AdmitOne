@@ -21,3 +21,12 @@ export class ValidationError extends AppError {
     super(400, 'VALIDATION_ERROR', message);
   }
 }
+
+/**
+ * Error raised when an operation conflicts with existing state.
+ */
+export class ConflictError extends AppError {
+  constructor(message: string) {
+    super(409, 'CONFLICT', message);
+  }
+}
