@@ -15,8 +15,16 @@ export interface PublicUser {
   createdAt: Date;
 }
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  passwordHash: string;
+  role: Role;
+}
+
 export interface UserRepository {
   create(data: CreateUserInput): Promise<PublicUser>;
+  findByEmail(email: string): Promise<AuthUser | null>;
 }
 
 /**
@@ -46,6 +54,18 @@ export function createUserRepository(prisma: PrismaClient): UserRepository {
         }
         throw err;
       }
+    },
+
+    async findByEmail(email: string): Promise<AuthUser | null> {
+      return prisma.user.findUnique({
+        where: { email },
+        select: {
+          id: true,
+          email: true,
+          passwordHash: true,
+          role: true,
+        },
+      });
     },
   };
 }
