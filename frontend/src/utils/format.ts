@@ -62,19 +62,19 @@ export const EVENT_CATEGORY_META: Record<
 > = {
   CONCERT: {
     label: 'Concert',
-    badgeClass: 'bg-[#FDECE6] text-[#A83515] border-[#F6C8B8]',
+    badgeClass: 'bg-badge-concert-bg text-badge-concert-ink border-badge-concert-border',
   },
   CONFERENCE: {
     label: 'Conference',
-    badgeClass: 'bg-[#E6F0F8] text-[#184E77] border-[#BDD6EA]',
+    badgeClass: 'bg-badge-conference-bg text-badge-conference-ink border-badge-conference-border',
   },
   SPORTS: {
     label: 'Sports',
-    badgeClass: 'bg-[#E7F4EC] text-[#166534] border-[#BBE0C8]',
+    badgeClass: 'bg-badge-sports-bg text-badge-sports-ink border-badge-sports-border',
   },
   THEATRE: {
     label: 'Theatre',
-    badgeClass: 'bg-[#F4ECF7] text-[#6B21A8] border-[#DFC7EA]',
+    badgeClass: 'bg-badge-theatre-bg text-badge-theatre-ink border-badge-theatre-border',
   },
 };
 

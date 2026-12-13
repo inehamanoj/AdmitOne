@@ -164,25 +164,25 @@ export function MyBookingsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D94E28]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
             Your Passes
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#141413]">
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-ink">
             My Bookings
           </h1>
         </div>
         {!isLoading && !errorMessage && (
           <div className="flex items-center gap-3">
-            <p className="tabular-nums text-sm font-medium text-[#57534E]">
+            <p className="tabular-nums text-sm font-medium text-ink-muted">
               {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'}
             </p>
             <div
               ref={binRef}
               aria-hidden="true"
-              className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
+              className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors motion-reduce:transition-none ${
                 isBinLidOpen
-                  ? 'border-red-300 bg-red-50 text-red-700'
-                  : 'border-[#DDD7CC] bg-white text-[#57534E]'
+                  ? 'border-danger-border bg-danger-surface text-danger-surface-ink'
+                  : 'border-border bg-surface text-ink-muted'
               }`}
             >
               <svg
@@ -212,8 +212,8 @@ export function MyBookingsPage() {
           role={actionFeedback.type === 'error' ? 'alert' : 'status'}
           className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-medium ${
             actionFeedback.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-red-200 bg-red-50 text-red-900'
+              ? 'border-success-border bg-success-surface text-success-surface-ink'
+              : 'border-danger-border bg-danger-surface text-danger-surface-ink'
           }`}
         >
           <span>{actionFeedback.message}</span>
@@ -232,37 +232,37 @@ export function MyBookingsPage() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-36 animate-pulse rounded-2xl border border-[#DDD7CC] bg-white p-5"
+              className="h-36 animate-pulse rounded-2xl border border-border bg-surface p-5"
             >
-              <div className="h-5 w-40 rounded bg-[#EFECE4]" />
-              <div className="mt-3 h-4 w-64 rounded bg-[#EFECE4]" />
-              <div className="mt-3 h-4 w-48 rounded bg-[#EFECE4]" />
+              <div className="h-5 w-40 rounded bg-surface-subtle" />
+              <div className="mt-3 h-4 w-64 rounded bg-surface-subtle" />
+              <div className="mt-3 h-4 w-48 rounded bg-surface-subtle" />
             </div>
           ))}
         </div>
       ) : errorMessage ? (
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center"
+          className="rounded-2xl border border-danger-border bg-danger-surface p-6 text-center"
         >
-          <p className="text-sm font-semibold text-red-900">{errorMessage}</p>
+          <p className="text-sm font-semibold text-danger-surface-ink">{errorMessage}</p>
           <button
             type="button"
             onClick={() => void loadBookings()}
-            className="mt-3 rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+            className="mt-3 rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Try again
           </button>
         </div>
       ) : bookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#CBC3B4] bg-white p-10 text-center">
-          <h2 className="text-lg font-bold text-[#141413]">No bookings yet</h2>
-          <p className="mt-1 text-sm text-[#57534E]">
+        <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center shadow-card">
+          <h2 className="text-lg font-bold text-ink">No bookings yet</h2>
+          <p className="mt-1 text-sm text-ink-muted">
             Browse upcoming events and reserve seats to see your passes here.
           </p>
           <Link
             to="/events"
-            className="mt-4 inline-flex rounded-xl bg-[#D94E28] px-4 py-2 text-sm font-semibold text-white hover:bg-[#BE3F1D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+            className="mt-4 inline-flex rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Browse upcoming events
           </Link>
@@ -300,7 +300,7 @@ export function MyBookingsPage() {
                     completeCancelAnimation(booking.id);
                   }
                 }}
-                className={`overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xs ${
+                className={`overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-colors motion-reduce:transition-none ${
                   isAnimating ? 'booking-card-binning pointer-events-none relative z-20' : ''
                 }`}
               >
@@ -310,8 +310,8 @@ export function MyBookingsPage() {
                       <span
                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                           booking.status === 'CONFIRMED'
-                            ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                            : 'border-[#DDD7CC] bg-[#EFECE4] text-[#57534E]'
+                            ? 'border-success-border bg-success-surface text-success-surface-ink'
+                            : 'border-border bg-surface-subtle text-ink-muted'
                         }`}
                       >
                         {booking.status}
@@ -321,39 +321,39 @@ export function MyBookingsPage() {
                       >
                         {categoryMeta.label}
                       </span>
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#78716C]">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-ink-muted">
                         {booking.event.code}
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-bold text-[#141413]">{booking.event.name}</h2>
+                    <h2 className="text-lg font-bold text-ink">{booking.event.name}</h2>
 
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#57534E]">
-                      <span className="font-medium text-[#292524]">{booking.event.venue}</span>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
+                      <span className="font-medium text-ink">{booking.event.venue}</span>
                       <span className="tabular-nums">
                         Event: {formatLocalDateTime(booking.event.dateTime)}
                       </span>
-                      <span className="tabular-nums text-[#78716C]">
+                      <span className="tabular-nums text-ink-muted">
                         Booked: {formatLocalDateTime(booking.bookedAt)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-row items-center justify-between gap-5 border-t border-dashed border-[#DDD7CC] pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+                  <div className="flex flex-row items-center justify-between gap-5 border-t border-dashed border-border pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
                     <div className="flex items-center gap-6">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                           Tickets
                         </p>
-                        <p className="tabular-nums text-base font-bold text-[#141413]">
+                        <p className="tabular-nums text-base font-bold text-ink">
                           {booking.tickets}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                           Total paid
                         </p>
-                        <p className="tabular-nums text-base font-extrabold text-[#141413]">
+                        <p className="tabular-nums text-base font-extrabold text-ink">
                           {formatPriceFromCents(booking.totalPrice)}
                         </p>
                       </div>
@@ -364,7 +364,7 @@ export function MyBookingsPage() {
                         type="button"
                         disabled={isCancelling || animatingCard !== null}
                         onClick={() => void handleCancel(booking)}
-                        className="rounded-xl border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                        className="rounded-xl border border-danger-border bg-surface px-4 py-2 text-sm font-semibold text-danger transition-colors motion-reduce:transition-none hover:bg-danger-surface disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                       >
                         {isCancelling ? 'Cancelling...' : 'Cancel booking'}
                       </button>

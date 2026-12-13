@@ -16,17 +16,17 @@ interface ConfettiParticleSpec {
 }
 
 const CONFETTI_PARTICLES: readonly ConfettiParticleSpec[] = [
-  { cx: '-42px', cy: '-48px', cr: '-140deg', delay: '0ms', color: '#D94E28', width: '7px', height: '7px' },
+  { cx: '-42px', cy: '-48px', cr: '-140deg', delay: '0ms', color: 'var(--accent)', width: '7px', height: '7px' },
   { cx: '-18px', cy: '-62px', cr: '110deg', delay: '30ms', color: '#16A34A', width: '6px', height: '9px' },
   { cx: '12px', cy: '-66px', cr: '-95deg', delay: '15ms', color: '#F59E0B', width: '8px', height: '5px' },
   { cx: '40px', cy: '-52px', cr: '160deg', delay: '45ms', color: '#0EA5E9', width: '6px', height: '6px' },
   { cx: '58px', cy: '-26px', cr: '125deg', delay: '20ms', color: '#EC4899', width: '7px', height: '5px' },
-  { cx: '52px', cy: '14px', cr: '-120deg', delay: '50ms', color: '#D94E28', width: '5px', height: '8px' },
+  { cx: '52px', cy: '14px', cr: '-120deg', delay: '50ms', color: 'var(--accent)', width: '5px', height: '8px' },
   { cx: '32px', cy: '44px', cr: '90deg', delay: '35ms', color: '#F59E0B', width: '7px', height: '7px' },
   { cx: '-4px', cy: '52px', cr: '-160deg', delay: '25ms', color: '#16A34A', width: '8px', height: '5px' },
   { cx: '-36px', cy: '42px', cr: '135deg', delay: '40ms', color: '#0EA5E9', width: '6px', height: '8px' },
   { cx: '-58px', cy: '16px', cr: '-105deg', delay: '10ms', color: '#EC4899', width: '7px', height: '6px' },
-  { cx: '-60px', cy: '-18px', cr: '150deg', delay: '55ms', color: '#141413', width: '5px', height: '7px' },
+  { cx: '-60px', cy: '-18px', cr: '150deg', delay: '55ms', color: 'var(--ink)', width: '5px', height: '7px' },
   { cx: '22px', cy: '-38px', cr: '-75deg', delay: '60ms', color: '#16A34A', width: '6px', height: '6px' },
 ];
 
@@ -121,10 +121,10 @@ function ToastCard({ toast, onDismiss }: ToastCardProps) {
       onMouseLeave={handleMouseLeave}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      className="toast-enter pointer-events-auto relative overflow-visible rounded-2xl border border-[#DDD7CC] bg-white p-4 shadow-xl"
+      className="toast-enter pointer-events-auto relative overflow-visible rounded-2xl border border-border bg-surface-raised p-4 shadow-card"
     >
       <div className="flex items-start gap-3">
-        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-success-surface text-success">
           {CONFETTI_PARTICLES.map((particle, index) => {
             const style: ParticleStyle = {
               '--cx': particle.cx,
@@ -159,7 +159,7 @@ function ToastCard({ toast, onDismiss }: ToastCardProps) {
         <div className="min-w-0 flex-1">
           <OptionalEffectBoundary
             fallback={
-              <p className="text-sm font-extrabold leading-snug text-[#141413]">{toast.headline}</p>
+              <p className="text-sm font-extrabold leading-snug text-ink">{toast.headline}</p>
             }
           >
             <BlurText
@@ -171,14 +171,14 @@ function ToastCard({ toast, onDismiss }: ToastCardProps) {
               stepDuration={0.22}
               blur={6}
               distance={10}
-              className="text-sm font-extrabold leading-snug text-[#141413]"
+              className="text-sm font-extrabold leading-snug text-ink"
             />
           </OptionalEffectBoundary>
-          <p className="mt-1 text-xs font-medium text-[#57534E]">
-            <span className="tabular-nums font-semibold text-[#141413]">
+          <p className="mt-1 text-xs font-medium text-ink-muted">
+            <span className="tabular-nums font-semibold text-ink">
               {toast.tickets} {ticketLabel}
             </span>{' '}
-            for <span className="font-semibold text-[#141413]">{toast.eventName}</span>
+            for <span className="font-semibold text-ink">{toast.eventName}</span>
           </p>
         </div>
 
@@ -186,7 +186,7 @@ function ToastCard({ toast, onDismiss }: ToastCardProps) {
           type="button"
           aria-label="Dismiss"
           onClick={() => onDismiss(toast.id)}
-          className="shrink-0 rounded-lg p-1 text-[#78716C] transition-colors hover:bg-[#EFECE4] hover:text-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+          className="shrink-0 rounded-lg p-1 text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <svg
             className="h-4 w-4"

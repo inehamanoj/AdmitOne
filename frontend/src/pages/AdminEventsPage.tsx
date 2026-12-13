@@ -137,10 +137,10 @@ export function AdminEventsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D94E28]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
             Admin Console
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#141413]">
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-ink">
             Manage Events
           </h1>
         </div>
@@ -150,7 +150,7 @@ export function AdminEventsPage() {
             setFeedback(null);
             setModalState({ kind: 'create' });
           }}
-          className="inline-flex items-center justify-center rounded-xl bg-[#D94E28] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#BE3F1D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+          className="inline-flex items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           + Create event
         </button>
@@ -161,8 +161,8 @@ export function AdminEventsPage() {
           role={feedback.type === 'error' ? 'alert' : 'status'}
           className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-medium ${
             feedback.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-red-200 bg-red-50 text-red-900'
+              ? 'border-success-border bg-success-surface text-success-surface-ink'
+              : 'border-danger-border bg-danger-surface text-danger-surface-ink'
           }`}
         >
           <span>{feedback.message}</span>
@@ -181,37 +181,37 @@ export function AdminEventsPage() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-32 animate-pulse rounded-2xl border border-[#DDD7CC] bg-white p-5"
+              className="h-32 animate-pulse rounded-2xl border border-border bg-surface p-5"
             >
-              <div className="h-5 w-48 rounded bg-[#EFECE4]" />
-              <div className="mt-3 h-4 w-72 rounded bg-[#EFECE4]" />
+              <div className="h-5 w-48 rounded bg-surface-subtle" />
+              <div className="mt-3 h-4 w-72 rounded bg-surface-subtle" />
             </div>
           ))}
         </div>
       ) : errorMessage ? (
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center"
+          className="rounded-2xl border border-danger-border bg-danger-surface p-6 text-center"
         >
-          <p className="text-sm font-semibold text-red-900">{errorMessage}</p>
+          <p className="text-sm font-semibold text-danger-surface-ink">{errorMessage}</p>
           <button
             type="button"
             onClick={() => void loadEvents()}
-            className="mt-3 rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+            className="mt-3 rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Try again
           </button>
         </div>
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#CBC3B4] bg-white p-10 text-center">
-          <h2 className="text-lg font-bold text-[#141413]">No upcoming events</h2>
-          <p className="mt-1 text-sm text-[#57534E]">
+        <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center shadow-card">
+          <h2 className="text-lg font-bold text-ink">No upcoming events</h2>
+          <p className="mt-1 text-sm text-ink-muted">
             Create your first upcoming event to open ticket sales.
           </p>
           <button
             type="button"
             onClick={() => setModalState({ kind: 'create' })}
-            className="mt-4 rounded-xl bg-[#D94E28] px-4 py-2 text-sm font-semibold text-white hover:bg-[#BE3F1D]"
+            className="mt-4 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Create event
           </button>
@@ -227,7 +227,7 @@ export function AdminEventsPage() {
             return (
               <article
                 key={eventItem.id}
-                className="rounded-2xl border border-[#DDD7CC] bg-white p-5 shadow-xs"
+                className="rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors motion-reduce:transition-none"
               >
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                   <div className="space-y-1.5">
@@ -237,26 +237,26 @@ export function AdminEventsPage() {
                       >
                         {categoryMeta.label}
                       </span>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                         {eventItem.code}
                       </span>
                     </div>
-                    <h2 className="text-lg font-bold text-[#141413]">{eventItem.name}</h2>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#57534E]">
-                      <span className="font-medium text-[#292524]">{eventItem.venue}</span>
+                    <h2 className="text-lg font-bold text-ink">{eventItem.name}</h2>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
+                      <span className="font-medium text-ink">{eventItem.venue}</span>
                       <span className="tabular-nums">
                         {formatLocalDateTime(eventItem.dateTime)}
                       </span>
-                      <span className="tabular-nums font-semibold text-[#141413]">
+                      <span className="tabular-nums font-semibold text-ink">
                         {formatPriceFromCents(eventItem.price)}
                       </span>
-                      <span className="tabular-nums font-semibold text-[#166534]">
+                      <span className="tabular-nums font-semibold text-success">
                         {eventItem.seatsAvailable} seats available
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-3 border-t border-dashed border-[#DDD7CC] pt-4 sm:flex-row sm:flex-wrap sm:items-center lg:border-t-0 lg:pt-0">
+                  <div className="flex flex-col gap-3 border-t border-dashed border-border pt-4 sm:flex-row sm:flex-wrap sm:items-center lg:border-t-0 lg:pt-0">
                     <form
                       onSubmit={(e) => void handleAddSeats(e, eventItem)}
                       className="flex items-center gap-2"
@@ -277,12 +277,12 @@ export function AdminEventsPage() {
                             [eventItem.id]: e.target.value,
                           }))
                         }
-                        className="w-24 rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-1.5 text-sm tabular-nums text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                        className="w-24 rounded-xl border border-border bg-surface-subtle px-3 py-1.5 text-sm tabular-nums text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
                       />
                       <button
                         type="submit"
                         disabled={isAdding}
-                        className="rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-1.5 text-sm font-semibold text-[#141413] hover:border-[#141413] hover:bg-[#EFECE4] disabled:opacity-60"
+                        className="rounded-xl border border-border bg-surface-subtle px-3 py-1.5 text-sm font-semibold text-ink hover:border-ink hover:bg-surface-raised disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                       >
                         {isAdding ? 'Adding...' : 'Add seats'}
                       </button>
@@ -295,7 +295,7 @@ export function AdminEventsPage() {
                           setFeedback(null);
                           setModalState({ kind: 'edit', event: eventItem });
                         }}
-                        className="rounded-xl border border-[#DDD7CC] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#141413] hover:border-[#141413] hover:bg-[#EFECE4]"
+                        className="rounded-xl border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink hover:border-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                       >
                         Edit
                       </button>
@@ -306,7 +306,7 @@ export function AdminEventsPage() {
                             type="button"
                             disabled={isDeleting}
                             onClick={() => void handleDelete(eventItem)}
-                            className="rounded-xl bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+                            className="rounded-xl bg-danger-solid px-3 py-1.5 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                           >
                             {isDeleting ? 'Deleting...' : 'Confirm'}
                           </button>
@@ -314,7 +314,7 @@ export function AdminEventsPage() {
                             type="button"
                             disabled={isDeleting}
                             onClick={() => setConfirmDeleteId(null)}
-                            className="rounded-xl border border-[#DDD7CC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#57534E] hover:bg-[#EFECE4]"
+                            className="rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink-muted hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                           >
                             Cancel
                           </button>
@@ -323,7 +323,7 @@ export function AdminEventsPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(eventItem.id)}
-                          className="rounded-xl border border-red-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50"
+                          className="rounded-xl border border-danger-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-danger hover:bg-danger-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                         >
                           Delete
                         </button>

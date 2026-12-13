@@ -14,14 +14,14 @@ export function PasswordInput({ className = '', ...inputProps }: PasswordInputPr
       <input
         {...inputProps}
         type={isVisible ? 'text' : 'password'}
-        className={`w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] py-2.5 pl-3.5 pr-11 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20 ${className}`.trim()}
+        className={`w-full rounded-xl border border-border bg-surface-subtle py-2.5 pl-3.5 pr-11 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20 ${className}`.trim()}
       />
       <button
         type="button"
         onClick={() => setIsVisible((prev) => !prev)}
         aria-label={isVisible ? 'Hide password' : 'Show password'}
         aria-pressed={isVisible}
-        className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#57534E] transition-colors hover:bg-[#EFECE6] hover:text-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+        className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
       >
         {isVisible ? (
           <svg

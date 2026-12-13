@@ -3,7 +3,7 @@ import { Navbar } from './Navbar';
 
 export function Layout() {
   return (
-    <div className="min-h-screen text-[var(--ink-primary)]">
+    <div className="min-h-screen text-ink">
       <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />

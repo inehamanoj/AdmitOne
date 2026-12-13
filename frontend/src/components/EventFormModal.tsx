@@ -146,7 +146,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#141413]/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-backdrop p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="event-form-modal-title"
@@ -156,13 +156,13 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
         }
       }}
     >
-      <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#EFECE4] px-6 py-4">
+      <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-card">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D94E28]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
               Admin Box Office
             </p>
-            <h2 id="event-form-modal-title" className="text-lg font-bold text-[#141413]">
+            <h2 id="event-form-modal-title" className="text-lg font-bold text-ink">
               {mode === 'create' ? 'Create Event' : 'Edit Event'}
             </h2>
           </div>
@@ -171,7 +171,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
             disabled={isSubmitting}
             onClick={onClose}
             aria-label="Close event form"
-            className="rounded-lg p-1.5 text-[#78716C] hover:bg-[#EFECE4] hover:text-[#141413] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+            className="rounded-lg p-1.5 text-ink-muted hover:bg-surface-subtle hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <svg
               className="h-5 w-5"
@@ -190,7 +190,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
           {serverError && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"
+              className="rounded-xl border border-danger-border bg-danger-surface px-3.5 py-2.5 text-sm font-medium text-danger-surface-ink"
             >
               {serverError}
             </div>
@@ -198,7 +198,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="event-code" className="block text-sm font-semibold text-[#141413]">
+              <label htmlFor="event-code" className="block text-sm font-semibold text-ink">
                 Event code
               </label>
               <input
@@ -207,17 +207,17 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                 value={fields.code}
                 onChange={(e) => setFields((prev) => ({ ...prev, code: e.target.value }))}
                 placeholder="EVT-CONCERT-002"
-                className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 font-mono text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.code && (
-                <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.code}</p>
+                <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.code}</p>
               )}
             </div>
 
             <div>
               <label
                 htmlFor="event-category"
-                className="block text-sm font-semibold text-[#141413]"
+                className="block text-sm font-semibold text-ink"
               >
                 Category
               </label>
@@ -230,7 +230,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                     category: e.target.value as EventCategoryInput,
                   }))
                 }
-                className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               >
                 {EVENT_CATEGORY_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -242,7 +242,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
           </div>
 
           <div>
-            <label htmlFor="event-name" className="block text-sm font-semibold text-[#141413]">
+            <label htmlFor="event-name" className="block text-sm font-semibold text-ink">
               Event name
             </label>
             <input
@@ -251,15 +251,15 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
               value={fields.name}
               onChange={(e) => setFields((prev) => ({ ...prev, name: e.target.value }))}
               placeholder="Summer Jazz Festival"
-              className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+              className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {fieldErrors.name && (
-              <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.name}</p>
+              <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.name}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="event-venue" className="block text-sm font-semibold text-[#141413]">
+            <label htmlFor="event-venue" className="block text-sm font-semibold text-ink">
               Venue
             </label>
             <input
@@ -268,15 +268,15 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
               value={fields.venue}
               onChange={(e) => setFields((prev) => ({ ...prev, venue: e.target.value }))}
               placeholder="Grand Philharmonic Hall"
-              className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+              className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {fieldErrors.venue && (
-              <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.venue}</p>
+              <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.venue}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="event-datetime" className="block text-sm font-semibold text-[#141413]">
+            <label htmlFor="event-datetime" className="block text-sm font-semibold text-ink">
               Date &amp; time (local)
             </label>
             <input
@@ -284,16 +284,16 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
               type="datetime-local"
               value={fields.dateTimeLocal}
               onChange={(e) => setFields((prev) => ({ ...prev, dateTimeLocal: e.target.value }))}
-              className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+              className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {fieldErrors.dateTimeLocal && (
-              <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.dateTimeLocal}</p>
+              <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.dateTimeLocal}</p>
             )}
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="event-price" className="block text-sm font-semibold text-[#141413]">
+              <label htmlFor="event-price" className="block text-sm font-semibold text-ink">
                 Price (USD)
               </label>
               <input
@@ -304,15 +304,15 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                 value={fields.priceDollars}
                 onChange={(e) => setFields((prev) => ({ ...prev, priceDollars: e.target.value }))}
                 placeholder="49.99"
-                className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm tabular-nums text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm tabular-nums text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.priceDollars && (
-                <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.priceDollars}</p>
+                <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.priceDollars}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="event-seats" className="block text-sm font-semibold text-[#141413]">
+              <label htmlFor="event-seats" className="block text-sm font-semibold text-ink">
                 Seats available
               </label>
               <input
@@ -322,29 +322,29 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                 step="1"
                 value={fields.seatsAvailable}
                 onChange={(e) => setFields((prev) => ({ ...prev, seatsAvailable: e.target.value }))}
-                className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm tabular-nums text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm tabular-nums text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.seatsAvailable && (
-                <p className="mt-1 text-xs font-medium text-red-700">
+                <p className="mt-1 text-xs font-medium text-danger">
                   {fieldErrors.seatsAvailable}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-[#EFECE4] pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-border pt-4">
             <button
               type="button"
               disabled={isSubmitting}
               onClick={onClose}
-              className="rounded-xl border border-[#DDD7CC] bg-white px-4 py-2 text-sm font-semibold text-[#57534E] hover:border-[#141413] hover:text-[#141413] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+              className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-xl bg-[#D94E28] px-5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#BE3F1D] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+              className="rounded-xl bg-accent px-5 py-2 text-sm font-semibold text-accent-ink shadow-xs hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               {isSubmitting
                 ? 'Saving...'

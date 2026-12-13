@@ -93,12 +93,12 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F1] px-4 py-10 sm:flex sm:items-center sm:justify-center sm:px-6">
-      <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-3xl border border-[#DDD7CC] bg-white shadow-sm md:grid-cols-5">
-        <aside className="flex flex-col justify-between bg-[#141413] p-8 text-[#F8F6F1] md:col-span-2">
+    <div className="min-h-screen bg-bg px-4 py-10 sm:flex sm:items-center sm:justify-center sm:px-6">
+      <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-3xl border border-border bg-surface shadow-card md:grid-cols-5">
+        <aside className="flex flex-col justify-between bg-aside-bg p-8 text-aside-ink md:col-span-2 md:border-r md:border-aside-border">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D94E28] text-sm font-black tracking-tighter text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-black tracking-tighter text-accent-ink">
                 A1
               </span>
               <span className="text-lg font-bold tracking-tight">AdmitOne</span>
@@ -106,26 +106,26 @@ export function RegisterPage() {
             <h1 className="mt-8 text-2xl font-bold leading-tight tracking-tight">
               Create your box office pass.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#A8A29E]">
+            <p className="mt-3 text-sm leading-relaxed text-aside-ink-muted">
               Register once to discover upcoming shows, reserve seats atomically, and manage all
               your bookings in one place.
             </p>
           </div>
-          <p className="mt-8 border-t border-white/10 pt-4 text-xs uppercase tracking-[0.14em] text-[#A8A29E]">
+          <p className="mt-8 border-t border-aside-border pt-4 text-xs uppercase tracking-[0.14em] text-aside-ink-muted">
             Instant Ticketing
           </p>
         </aside>
 
         <section className="p-6 sm:p-10 md:col-span-3">
-          <h2 className="text-2xl font-bold tracking-tight text-[#141413]">Create account</h2>
-          <p className="mt-1 text-sm text-[#57534E]">
+          <h2 className="text-2xl font-bold tracking-tight text-ink">Create account</h2>
+          <p className="mt-1 text-sm text-ink-muted">
             Fill in your details to get started.
           </p>
 
           {serverError && (
             <div
               role="alert"
-              className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+              className="mt-5 rounded-xl border border-danger-border bg-danger-surface px-4 py-3 text-sm font-medium text-danger-surface-ink"
             >
               {serverError}
             </div>
@@ -133,7 +133,7 @@ export function RegisterPage() {
 
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
             <div>
-              <label htmlFor="register-name" className="block text-sm font-semibold text-[#141413]">
+              <label htmlFor="register-name" className="block text-sm font-semibold text-ink">
                 Full name
               </label>
               <input
@@ -145,17 +145,17 @@ export function RegisterPage() {
                 aria-invalid={Boolean(fieldErrors.name)}
                 aria-describedby={fieldErrors.name ? 'register-name-error' : undefined}
                 placeholder="Alex Morgan"
-                className="mt-1.5 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1.5 w-full rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.name && (
-                <p id="register-name-error" className="mt-1.5 text-xs font-medium text-red-700">
+                <p id="register-name-error" className="mt-1.5 text-xs font-medium text-danger">
                   {fieldErrors.name}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="register-email" className="block text-sm font-semibold text-[#141413]">
+              <label htmlFor="register-email" className="block text-sm font-semibold text-ink">
                 Email
               </label>
               <input
@@ -167,10 +167,10 @@ export function RegisterPage() {
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? 'register-email-error' : undefined}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1.5 w-full rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.email && (
-                <p id="register-email-error" className="mt-1.5 text-xs font-medium text-red-700">
+                <p id="register-email-error" className="mt-1.5 text-xs font-medium text-danger">
                   {fieldErrors.email}
                 </p>
               )}
@@ -179,7 +179,7 @@ export function RegisterPage() {
             <div>
               <label
                 htmlFor="register-password"
-                className="block text-sm font-semibold text-[#141413]"
+                className="block text-sm font-semibold text-ink"
               >
                 Password
               </label>
@@ -193,7 +193,7 @@ export function RegisterPage() {
                 placeholder="At least 8 characters"
               />
               {fieldErrors.password && (
-                <p id="register-password-error" className="mt-1.5 text-xs font-medium text-red-700">
+                <p id="register-password-error" className="mt-1.5 text-xs font-medium text-danger">
                   {fieldErrors.password}
                 </p>
               )}
@@ -202,7 +202,7 @@ export function RegisterPage() {
             <div>
               <label
                 htmlFor="register-confirm-password"
-                className="block text-sm font-semibold text-[#141413]"
+                className="block text-sm font-semibold text-ink"
               >
                 Confirm password
               </label>
@@ -220,7 +220,7 @@ export function RegisterPage() {
               {fieldErrors.confirmPassword && (
                 <p
                   id="register-confirm-password-error"
-                  className="mt-1.5 text-xs font-medium text-red-700"
+                  className="mt-1.5 text-xs font-medium text-danger"
                 >
                   {fieldErrors.confirmPassword}
                 </p>
@@ -230,17 +230,17 @@ export function RegisterPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 w-full rounded-xl bg-[#D94E28] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#BE3F1D] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28] focus-visible:ring-offset-2"
+              className="mt-2 w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               {isSubmitting ? 'Creating account...' : 'Create account'}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#57534E]">
+          <p className="mt-6 text-center text-sm text-ink-muted">
             Already registered?{' '}
             <Link
               to="/login"
-              className="font-semibold text-[#D94E28] hover:text-[#BE3F1D] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+              className="font-semibold text-accent hover:text-accent-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               Sign in
             </Link>

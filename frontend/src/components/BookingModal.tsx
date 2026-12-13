@@ -92,7 +92,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-backdrop p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
@@ -102,13 +102,13 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
         }
       }}
     >
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xl">
-        <div className="flex items-start justify-between border-b border-[#EFECE4] px-6 py-4">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-card">
+        <div className="flex items-start justify-between border-b border-border px-6 py-4">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#D94E28]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
               {event.code}
             </p>
-            <h2 id="booking-modal-title" className="mt-0.5 text-lg font-bold text-[#141413]">
+            <h2 id="booking-modal-title" className="mt-0.5 text-lg font-bold text-ink">
               Book Tickets
             </h2>
           </div>
@@ -117,7 +117,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
             disabled={isSubmitting}
             onClick={onClose}
             aria-label="Close booking modal"
-            className="rounded-lg p-1.5 text-[#78716C] hover:bg-[#EFECE4] hover:text-[#141413] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+            className="rounded-lg p-1.5 text-ink-muted hover:bg-surface-subtle hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <svg
               className="h-5 w-5"
@@ -133,20 +133,20 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4 p-6">
-          <div className="rounded-xl border border-[#EFECE4] bg-[#FAF8F4] p-3.5 text-sm">
-            <p className="font-bold text-[#141413]">{event.name}</p>
-            <p className="mt-1 text-[#57534E]">{event.venue}</p>
-            <p className="mt-0.5 tabular-nums text-xs text-[#78716C]">
+          <div className="rounded-xl border border-border bg-surface-subtle p-3.5 text-sm">
+            <p className="font-bold text-ink">{event.name}</p>
+            <p className="mt-1 text-ink-muted">{event.venue}</p>
+            <p className="mt-0.5 tabular-nums text-xs text-ink-muted">
               {formatLocalDateTime(event.dateTime)}
             </p>
-            <div className="mt-2.5 flex items-center justify-between border-t border-dashed border-[#DDD7CC] pt-2.5 text-xs">
-              <span className="font-medium text-[#57534E]">
+            <div className="mt-2.5 flex items-center justify-between border-t border-dashed border-border pt-2.5 text-xs">
+              <span className="font-medium text-ink-muted">
                 Price per ticket:{' '}
-                <strong className="tabular-nums text-[#141413]">
+                <strong className="tabular-nums text-ink">
                   {formatPriceFromCents(event.price)}
                 </strong>
               </span>
-              <span className="tabular-nums font-semibold text-[#166534]">
+              <span className="tabular-nums font-semibold text-success">
                 {event.seatsAvailable} seats left
               </span>
             </div>
@@ -155,14 +155,14 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
           {serverError && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"
+              className="rounded-xl border border-danger-border bg-danger-surface px-3.5 py-2.5 text-sm font-medium text-danger-surface-ink"
             >
               {serverError}
             </div>
           )}
 
           <div>
-            <label htmlFor="booking-tickets" className="block text-sm font-semibold text-[#141413]">
+            <label htmlFor="booking-tickets" className="block text-sm font-semibold text-ink">
               Number of tickets
             </label>
             <input
@@ -179,18 +179,18 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
               }}
               aria-invalid={Boolean(validationError)}
               aria-describedby={validationError ? 'booking-tickets-error' : undefined}
-              className="mt-1.5 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm tabular-nums text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+              className="mt-1.5 w-full rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-sm tabular-nums text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {validationError && (
-              <p id="booking-tickets-error" className="mt-1.5 text-xs font-medium text-red-700">
+              <p id="booking-tickets-error" className="mt-1.5 text-xs font-medium text-danger">
                 {validationError}
               </p>
             )}
           </div>
 
-          <div className="flex items-center justify-between rounded-xl bg-[#EFECE4]/70 px-4 py-3">
-            <span className="text-sm font-semibold text-[#57534E]">Estimated total</span>
-            <span className="tabular-nums text-lg font-extrabold text-[#141413]">
+          <div className="flex items-center justify-between rounded-xl bg-surface-subtle px-4 py-3">
+            <span className="text-sm font-semibold text-ink-muted">Estimated total</span>
+            <span className="tabular-nums text-lg font-extrabold text-ink">
               {previewTotalCents !== null ? formatPriceFromCents(previewTotalCents) : '—'}
             </span>
           </div>
@@ -200,7 +200,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
               type="button"
               disabled={isSubmitting}
               onClick={onClose}
-              className="rounded-xl border border-[#DDD7CC] bg-white px-4 py-2 text-sm font-semibold text-[#57534E] hover:border-[#141413] hover:text-[#141413] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+              className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               Cancel
             </button>
@@ -208,7 +208,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
               ref={submitButtonRef}
               type="submit"
               disabled={isSubmitting}
-              className="rounded-xl bg-[#D94E28] px-5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#BE3F1D] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+              className="rounded-xl bg-accent px-5 py-2 text-sm font-semibold text-accent-ink shadow-xs hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               {isSubmitting ? 'Confirming...' : 'Confirm booking'}
             </button>

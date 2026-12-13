@@ -6,6 +6,7 @@ import { BookingModal } from '../components/BookingModal';
 import { EventCard } from '../components/EventCard';
 import { OptionalEffectBoundary } from '../components/reactbits/OptionalEffectBoundary';
 import ShinyText from '../components/reactbits/ShinyText';
+import { useTheme } from '../context/ThemeContext';
 import type { BookingItem, EventCategoryInput, EventItem, EventSearchQuery } from '../types/api';
 import { EVENT_CATEGORY_OPTIONS, formatPriceFromCents } from '../utils/format';
 
@@ -42,6 +43,7 @@ function parseDollarsToCents(raw: string): number | null {
 }
 
 export function EventsPage() {
+  const { theme } = useTheme();
   const [events, setEvents] = useState<EventItem[]>([]);
   const [filters, setFilters] = useState<FilterFormState>(INITIAL_FILTERS);
   const [filterError, setFilterError] = useState<string | null>(null);
@@ -194,19 +196,22 @@ export function EventsPage() {
     );
   };
 
+  const shinyBaseColor = theme === 'dark' ? '#F5EFE4' : '#1F1814';
+  const shinyAccentColor = theme === 'dark' ? '#EDA32A' : '#82202E';
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D94E28]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
             Box Office Schedule
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#141413]">
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-ink">
             <OptionalEffectBoundary fallback="Upcoming Events">
               <ShinyText
                 text="Upcoming Events"
-                color="#141413"
-                shineColor="#D94E28"
+                color={shinyBaseColor}
+                shineColor={shinyAccentColor}
                 speed={1.6}
                 shineWidth={45}
                 trigger="view"
@@ -215,11 +220,11 @@ export function EventsPage() {
           </h1>
           <div
             aria-hidden="true"
-            className="mt-2 h-0.5 w-16 bg-[var(--accent-primary)]"
+            className="mt-2 h-0.5 w-16 bg-highlight"
           />
         </div>
         {!isLoading && !errorMessage && (
-          <p className="tabular-nums text-sm font-medium text-[#57534E]">
+          <p className="tabular-nums text-sm font-medium text-ink-muted">
             {events.length} {events.length === 1 ? 'event' : 'events'} found
           </p>
         )}
@@ -228,20 +233,20 @@ export function EventsPage() {
       {bookingSuccess && (
         <div
           role="status"
-          className="flex flex-col gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-2 rounded-2xl border border-success-border bg-success-surface px-4 py-3 text-sm text-success-surface-ink sm:flex-row sm:items-center sm:justify-between"
         >
           <span className="font-medium">{bookingSuccess}</span>
           <div className="flex items-center gap-3">
             <Link
               to="/bookings"
-              className="font-semibold text-emerald-800 underline hover:text-emerald-950"
+              className="font-semibold text-success-surface-ink underline hover:opacity-80"
             >
               View My Bookings
             </Link>
             <button
               type="button"
               onClick={() => setBookingSuccess(null)}
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-950"
+              className="text-xs font-semibold text-success-surface-ink hover:opacity-80"
             >
               Dismiss
             </button>
@@ -251,12 +256,12 @@ export function EventsPage() {
 
       <section
         aria-label="Search and filter events"
-        className="rounded-2xl border border-[#DDD7CC] bg-white p-4 shadow-xs sm:p-5"
+        className="rounded-2xl border border-border bg-surface p-4 shadow-card transition-colors motion-reduce:transition-none sm:p-5"
       >
         <form onSubmit={handleSearch} className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="filter-name" className="block text-xs font-semibold text-[#57534E]">
+              <label htmlFor="filter-name" className="block text-xs font-semibold text-ink-muted">
                 Event name
               </label>
               <input
@@ -265,12 +270,12 @@ export function EventsPage() {
                 value={filters.name}
                 onChange={(e) => setFilters((prev) => ({ ...prev, name: e.target.value }))}
                 placeholder="Symphony, Summit..."
-                className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
             </div>
 
             <div>
-              <label htmlFor="filter-venue" className="block text-xs font-semibold text-[#57534E]">
+              <label htmlFor="filter-venue" className="block text-xs font-semibold text-ink-muted">
                 Venue
               </label>
               <input
@@ -279,14 +284,14 @@ export function EventsPage() {
                 value={filters.venue}
                 onChange={(e) => setFilters((prev) => ({ ...prev, venue: e.target.value }))}
                 placeholder="Arena, Playhouse..."
-                className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
             </div>
 
             <div>
               <label
                 htmlFor="filter-category"
-                className="block text-xs font-semibold text-[#57534E]"
+                className="block text-xs font-semibold text-ink-muted"
               >
                 Category
               </label>
@@ -299,7 +304,7 @@ export function EventsPage() {
                     category: e.target.value as FilterFormState['category'],
                   }))
                 }
-                className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               >
                 <option value="">All categories</option>
                 {EVENT_CATEGORY_OPTIONS.map((option) => (
@@ -314,7 +319,7 @@ export function EventsPage() {
               <div>
                 <label
                   htmlFor="filter-min-price"
-                  className="block text-xs font-semibold text-[#57534E]"
+                  className="block text-xs font-semibold text-ink-muted"
                 >
                   Min ($)
                 </label>
@@ -328,14 +333,14 @@ export function EventsPage() {
                     setFilters((prev) => ({ ...prev, minPriceDollars: e.target.value }))
                   }
                   placeholder="0"
-                  className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="filter-max-price"
-                  className="block text-xs font-semibold text-[#57534E]"
+                  className="block text-xs font-semibold text-ink-muted"
                 >
                   Max ($)
                 </label>
@@ -349,16 +354,16 @@ export function EventsPage() {
                     setFilters((prev) => ({ ...prev, maxPriceDollars: e.target.value }))
                   }
                   placeholder="250"
-                  className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
                 />
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-[#EFECE4] pt-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
               <div>
-                <label htmlFor="filter-from" className="block text-xs font-semibold text-[#57534E]">
+                <label htmlFor="filter-from" className="block text-xs font-semibold text-ink-muted">
                   From date
                 </label>
                 <input
@@ -366,12 +371,12 @@ export function EventsPage() {
                   type="date"
                   value={filters.fromDate}
                   onChange={(e) => setFilters((prev) => ({ ...prev, fromDate: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
                 />
               </div>
 
               <div>
-                <label htmlFor="filter-to" className="block text-xs font-semibold text-[#57534E]">
+                <label htmlFor="filter-to" className="block text-xs font-semibold text-ink-muted">
                   To date
                 </label>
                 <input
@@ -379,7 +384,7 @@ export function EventsPage() {
                   type="date"
                   value={filters.toDate}
                   onChange={(e) => setFilters((prev) => ({ ...prev, toDate: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
+                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
                 />
               </div>
             </div>
@@ -388,14 +393,14 @@ export function EventsPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="rounded-xl border border-[#DDD7CC] bg-white px-4 py-2 text-sm font-semibold text-[#57534E] transition-colors hover:border-[#141413] hover:text-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+                className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted transition-colors motion-reduce:transition-none hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 Reset
               </button>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="rounded-xl bg-[#141413] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#292524] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+                className="rounded-xl bg-ink px-5 py-2 text-sm font-semibold text-bg transition-colors motion-reduce:transition-none hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 Search events
               </button>
@@ -403,7 +408,7 @@ export function EventsPage() {
           </div>
 
           {filterError && (
-            <p role="alert" className="text-xs font-medium text-red-700">
+            <p role="alert" className="text-xs font-medium text-danger">
               {filterError}
             </p>
           )}
@@ -419,35 +424,35 @@ export function EventsPage() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-64 animate-pulse rounded-2xl border border-[#DDD7CC] bg-white p-5"
+              className="h-64 animate-pulse rounded-2xl border border-border bg-surface p-5"
             >
-              <div className="h-5 w-24 rounded-full bg-[#EFECE4]" />
-              <div className="mt-4 h-6 w-3/4 rounded bg-[#EFECE4]" />
-              <div className="mt-4 h-4 w-1/2 rounded bg-[#EFECE4]" />
-              <div className="mt-2 h-4 w-2/3 rounded bg-[#EFECE4]" />
+              <div className="h-5 w-24 rounded-full bg-surface-subtle" />
+              <div className="mt-4 h-6 w-3/4 rounded bg-surface-subtle" />
+              <div className="mt-4 h-4 w-1/2 rounded bg-surface-subtle" />
+              <div className="mt-2 h-4 w-2/3 rounded bg-surface-subtle" />
             </div>
           ))}
         </div>
       ) : errorMessage ? (
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center"
+          className="rounded-2xl border border-danger-border bg-danger-surface p-6 text-center"
         >
-          <p className="text-sm font-semibold text-red-900">{errorMessage}</p>
+          <p className="text-sm font-semibold text-danger-surface-ink">{errorMessage}</p>
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-3 rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+            className="mt-3 rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Try again
           </button>
         </div>
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#CBC3B4] bg-white p-10 text-center">
-          <h2 className="text-lg font-bold text-[#141413]">
+        <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center shadow-card">
+          <h2 className="text-lg font-bold text-ink">
             {hasSearched ? 'No matching events found' : 'No upcoming events scheduled'}
           </h2>
-          <p className="mt-1 text-sm text-[#57534E]">
+          <p className="mt-1 text-sm text-ink-muted">
             {hasSearched
               ? 'Try widening your date range, price cap, or search keywords.'
               : 'Check back soon as new performances are added to the box office.'}
@@ -456,7 +461,7 @@ export function EventsPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-4 rounded-xl bg-[#D94E28] px-4 py-2 text-sm font-semibold text-white hover:bg-[#BE3F1D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+              className="mt-4 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               Show all upcoming events
             </button>

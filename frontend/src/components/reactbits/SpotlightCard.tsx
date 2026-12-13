@@ -53,18 +53,18 @@ type Settings = {
 
 const THEMES: Record<'dark' | 'light', Palette> = {
   dark: {
-    surface: '#111111',
-    border: 'rgba(255, 255, 255, 0.08)',
-    shadow: '0 24px 48px -24px rgba(0, 0, 0, 0.6)',
-    light: '#ffffff',
-    fill: 1,
-    edge: 1
-  },
-  light: {
-    surface: 'var(--bg-surface, #ffffff)',
+    surface: 'var(--surface)',
     border: 'transparent',
     shadow: 'none',
-    light: 'var(--accent-primary, #d94e28)',
+    light: 'var(--accent)',
+    fill: 0.24,
+    edge: 0.85
+  },
+  light: {
+    surface: 'var(--surface)',
+    border: 'transparent',
+    shadow: 'none',
+    light: 'var(--accent)',
     fill: 0.28,
     edge: 0.85
   }

@@ -4,8 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AdmitOne — Live Events &amp; Box Office</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('admitone-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#F8F6F1] text-[#141413] antialiased selection:bg-[#D94E28]/20 selection:text-[#141413]">
+  <body class="bg-bg text-ink antialiased selection:bg-accent/20 selection:text-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
