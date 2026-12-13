@@ -1,11 +1,13 @@
-import type { EventCategory, EventItem } from '../types/api';
+import { useTheme } from '../context/ThemeContext';
+import type { EventItem } from '../types/api';
 import {
   EVENT_CATEGORY_META,
   formatLocalDate,
   formatLocalTime,
   formatPriceFromCents,
 } from '../utils/format';
-import './EventCard.css';
+import { OptionalEffectBoundary } from './reactbits/OptionalEffectBoundary';
+import SpotlightCard from './reactbits/SpotlightCard';
 
 interface EventCardProps {
   event: EventItem;
@@ -13,52 +15,44 @@ interface EventCardProps {
   onBook: (event: EventItem) => void;
 }
 
-const CATEGORY_ACCENT_CLASS: Record<EventCategory, string> = {
-  THEATRE: 'border-accent text-accent',
-  CONCERT: 'border-highlight text-highlight',
-  CONFERENCE: 'border-ink-muted text-ink-muted',
-  SPORTS: 'border-ink-muted text-ink-muted',
-};
-
 export function EventCard({ event, nowMs, onBook }: EventCardProps) {
+  const { theme } = useTheme();
   const categoryMeta = EVENT_CATEGORY_META[event.category];
   const eventTimeMs = new Date(event.dateTime).getTime();
   const hasStarted = !Number.isNaN(eventTimeMs) && eventTimeMs <= nowMs;
   const isSoldOut = event.seatsAvailable <= 0;
+  const isLowSeats = event.seatsAvailable > 0 && event.seatsAvailable <= 10;
 
   const isBookingDisabled = hasStarted || isSoldOut;
   const disabledReason = hasStarted ? 'Event started' : isSoldOut ? 'Sold out' : null;
 
-  return (
-    <article className="ticket-card">
-      <div className="ticket-card__info">
-        <div className="flex items-center justify-between gap-3">
+  const cardBody = (
+    <>
+      <div className="p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span
-            className={`inline-flex items-center border-l-2 pl-2 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] ${CATEGORY_ACCENT_CLASS[event.category]}`}
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${categoryMeta.badgeClass}`}
           >
             {categoryMeta.label}
           </span>
-          <span className="shrink-0 rounded-[2px] border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted tabular-nums">
+          <span className="rounded border border-dashed border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted tabular-nums">
             {event.code}
           </span>
         </div>
 
-        <h2
-          className="mt-3 line-clamp-2 text-[1.375rem] font-extrabold leading-snug tracking-tight text-ink"
-          title={event.name}
-        >
+        <h2 className="mt-3 text-lg font-bold leading-snug tracking-tight text-ink">
           {event.name}
         </h2>
 
-        <dl className="mt-3.5 flex flex-col gap-2 text-sm text-ink-muted">
-          <div className="flex items-center gap-2">
+        <dl className="mt-4 space-y-2 text-sm text-ink-muted">
+          <div className="flex items-start gap-2">
             <dt className="sr-only">Venue</dt>
             <svg
-              className="h-4 w-4 shrink-0 text-ink-muted"
+              className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.5}
+              strokeWidth={1.8}
               aria-hidden="true"
             >
               <path
@@ -68,25 +62,23 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
               />
               <circle cx="12" cy="11" r="2.2" />
             </svg>
-            <dd className="min-w-0 truncate font-medium text-ink" title={event.venue}>
-              {event.venue}
-            </dd>
+            <dd className="font-medium text-ink">{event.venue}</dd>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-start gap-2">
             <dt className="sr-only">Date and time</dt>
             <svg
-              className="h-4 w-4 shrink-0 text-ink-muted"
+              className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.5}
+              strokeWidth={1.8}
               aria-hidden="true"
             >
               <rect x="3" y="4" width="18" height="18" rx="2" />
               <path strokeLinecap="round" d="M16 2v4M8 2v4M3 10h18" />
             </svg>
-            <dd className="min-w-0 truncate tabular-nums">
+            <dd className="tabular-nums">
               <span>{formatLocalDate(event.dateTime)}</span>
               <span className="mx-1.5 text-ink-muted">&bull;</span>
               <span>{formatLocalTime(event.dateTime)}</span>
@@ -95,34 +87,35 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
         </dl>
       </div>
 
-      <div className="ticket-card__perforation" aria-hidden="true" />
-
-      <div className="ticket-card__admission">
-        <div className="flex items-end justify-between gap-3">
+      {/* Perforated ticket-stub divider */}
+      <div className="ticket-stub-divider relative space-y-3.5 border-t-2 border-dashed border-border bg-surface-subtle px-5 py-4">
+        <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
               Admission
             </p>
-            <p className="mt-0.5 text-xl font-bold leading-none text-ink tabular-nums">
+            <p className="tabular-nums text-lg font-extrabold text-ink">
               {formatPriceFromCents(event.price)}
             </p>
           </div>
 
           <div className="text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
               Availability
             </p>
-            <div className="mt-1 flex min-h-5 items-center justify-end">
-              {isSoldOut ? (
-                <span className="inline-flex items-center rounded-[2px] border border-danger-border px-2 py-px text-xs font-semibold leading-4 text-danger">
-                  Sold out
-                </span>
-              ) : (
-                <p className="text-sm font-semibold leading-5 text-success tabular-nums">
-                  {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'} left
-                </p>
-              )}
-            </div>
+            {isSoldOut ? (
+              <span className="inline-flex items-center rounded-md bg-danger-surface px-2 py-0.5 text-xs font-semibold text-danger-surface-ink ring-1 ring-danger-border">
+                Sold out
+              </span>
+            ) : (
+              <p
+                className={`tabular-nums text-sm font-semibold ${
+                  isLowSeats ? 'text-highlight' : 'text-success'
+                }`}
+              >
+                {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'} left
+              </p>
+            )}
           </div>
         </div>
 
@@ -130,11 +123,31 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
           type="button"
           disabled={isBookingDisabled}
           onClick={() => onBook(event)}
-          className="ticket-card__book-btn"
+          className="w-full rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           {disabledReason ?? 'Book tickets'}
         </button>
       </div>
+    </>
+  );
+
+  return (
+    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-all motion-reduce:transition-none hover:shadow-card-hover">
+      <OptionalEffectBoundary
+        fallback={<div className="flex flex-1 flex-col justify-between">{cardBody}</div>}
+      >
+        <SpotlightCard
+          theme={theme}
+          spotlightColor="var(--accent)"
+          intensity={0.24}
+          borderGlow={0.85}
+          spotlightSize={240}
+          flare={false}
+          className="flex flex-1 flex-col justify-between rounded-2xl"
+        >
+          {cardBody}
+        </SpotlightCard>
+      </OptionalEffectBoundary>
     </article>
   );
 }
