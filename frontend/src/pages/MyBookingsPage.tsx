@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { cancelBooking, listMyBookings } from '../api/bookings';
 import { ApiError } from '../api/client';
@@ -9,22 +9,52 @@ import {
   formatPriceFromCents,
 } from '../utils/format';
 
+interface AnimatingCardState {
+  id: string;
+  tx: number;
+  ty: number;
+}
+
+type BinAnimationStyle = CSSProperties & {
+  '--tx': string;
+  '--ty': string;
+};
+
 export function MyBookingsPage() {
   const [bookings, setBookings] = useState<BookingWithEvent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const [animatingCard, setAnimatingCard] = useState<AnimatingCardState | null>(null);
+  const [isBinLidOpen, setIsBinLidOpen] = useState(false);
   const [actionFeedback, setActionFeedback] = useState<{
     type: 'success' | 'error';
     message: string;
   } | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
+  const binRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
+  const pendingCancelRef = useRef<BookingWithEvent | null>(null);
+  const animFallbackTimerRef = useRef<number | null>(null);
+  const binLidTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
     const intervalId = window.setInterval(() => {
       setNowMs(Date.now());
     }, 30_000);
     return () => window.clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (animFallbackTimerRef.current !== null) {
+        window.clearTimeout(animFallbackTimerRef.current);
+      }
+      if (binLidTimerRef.current !== null) {
+        window.clearTimeout(binLidTimerRef.current);
+      }
+    };
   }, []);
 
   const loadBookings = useCallback(async () => {
@@ -58,20 +88,67 @@ export function MyBookingsPage() {
     return () => controller.abort();
   }, []);
 
+  const completeCancelAnimation = useCallback((bookingId: string) => {
+    const cancelledBooking = pendingCancelRef.current;
+    if (!cancelledBooking || cancelledBooking.id !== bookingId) {
+      return;
+    }
+    pendingCancelRef.current = null;
+
+    if (animFallbackTimerRef.current !== null) {
+      window.clearTimeout(animFallbackTimerRef.current);
+      animFallbackTimerRef.current = null;
+    }
+
+    setAnimatingCard(null);
+    setBookings((prev) => prev.filter((item) => item.id !== bookingId));
+
+    if (binLidTimerRef.current !== null) {
+      window.clearTimeout(binLidTimerRef.current);
+    }
+    setIsBinLidOpen(true);
+    binLidTimerRef.current = window.setTimeout(() => {
+      setIsBinLidOpen(false);
+      binLidTimerRef.current = null;
+    }, 450);
+
+    setActionFeedback({
+      type: 'success',
+      message: `Cancelled ${cancelledBooking.tickets} ${cancelledBooking.tickets === 1 ? 'ticket' : 'tickets'} for ${cancelledBooking.event.name}. Seats have been returned.`,
+    });
+  }, []);
+
   const handleCancel = async (booking: BookingWithEvent) => {
     setActionFeedback(null);
     setCancellingId(booking.id);
     try {
-      const updated = await cancelBooking(booking.id);
-      setBookings((prev) =>
-        prev.map((item) =>
-          item.id === booking.id ? { ...item, status: updated.status } : item,
-        ),
-      );
-      setActionFeedback({
-        type: 'success',
-        message: `Cancelled ${booking.tickets} ${booking.tickets === 1 ? 'ticket' : 'tickets'} for ${booking.event.name}. Seats have been returned.`,
-      });
+      await cancelBooking(booking.id);
+      const cardEl = cardRefs.current.get(booking.id);
+      const binEl = binRef.current;
+
+      if (cardEl && binEl) {
+        const cardRect = cardEl.getBoundingClientRect();
+        const binRect = binEl.getBoundingClientRect();
+        const tx = binRect.left + binRect.width / 2 - (cardRect.left + cardRect.width / 2);
+        const ty = binRect.top + binRect.height / 2 - (cardRect.top + cardRect.height / 2);
+
+        pendingCancelRef.current = booking;
+        setAnimatingCard({ id: booking.id, tx, ty });
+
+        const prefersReducedMotion =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fallbackMs = prefersReducedMotion ? 260 : 680;
+        animFallbackTimerRef.current = window.setTimeout(() => {
+          completeCancelAnimation(booking.id);
+        }, fallbackMs);
+      } else {
+        setBookings((prev) => prev.filter((item) => item.id !== booking.id));
+        setActionFeedback({
+          type: 'success',
+          message: `Cancelled ${booking.tickets} ${booking.tickets === 1 ? 'ticket' : 'tickets'} for ${booking.event.name}. Seats have been returned.`,
+        });
+      }
     } catch (err: unknown) {
       setActionFeedback({
         type: 'error',
@@ -95,9 +172,38 @@ export function MyBookingsPage() {
           </h1>
         </div>
         {!isLoading && !errorMessage && (
-          <p className="tabular-nums text-sm font-medium text-[#57534E]">
-            {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'}
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="tabular-nums text-sm font-medium text-[#57534E]">
+              {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'}
+            </p>
+            <div
+              ref={binRef}
+              aria-hidden="true"
+              className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
+                isBinLidOpen
+                  ? 'border-red-300 bg-red-50 text-red-700'
+                  : 'border-[#DDD7CC] bg-white text-[#57534E]'
+              }`}
+            >
+              <svg
+                className="h-5 w-5 overflow-visible"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <g className={`bin-lid ${isBinLidOpen ? 'bin-lid-open' : ''}`}>
+                  <path d="M3 6h18" />
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </g>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+              </svg>
+            </div>
+          </div>
         )}
       </div>
 
@@ -169,11 +275,34 @@ export function MyBookingsPage() {
             const eventHasStarted = !Number.isNaN(eventTimeMs) && eventTimeMs <= nowMs;
             const canCancel = booking.status === 'CONFIRMED' && !eventHasStarted;
             const isCancelling = cancellingId === booking.id;
+            const isAnimating = animatingCard?.id === booking.id;
+            const cardStyle: BinAnimationStyle | undefined =
+              isAnimating && animatingCard
+                ? {
+                    '--tx': `${animatingCard.tx}px`,
+                    '--ty': `${animatingCard.ty}px`,
+                  }
+                : undefined;
 
             return (
               <article
                 key={booking.id}
-                className="overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xs"
+                ref={(el) => {
+                  if (el) {
+                    cardRefs.current.set(booking.id, el);
+                  } else {
+                    cardRefs.current.delete(booking.id);
+                  }
+                }}
+                style={cardStyle}
+                onAnimationEnd={(e) => {
+                  if (e.target === e.currentTarget && isAnimating) {
+                    completeCancelAnimation(booking.id);
+                  }
+                }}
+                className={`overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xs ${
+                  isAnimating ? 'booking-card-binning pointer-events-none relative z-20' : ''
+                }`}
               >
                 <div className="flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">
                   <div className="space-y-2">
@@ -233,7 +362,7 @@ export function MyBookingsPage() {
                     {canCancel && (
                       <button
                         type="button"
-                        disabled={isCancelling}
+                        disabled={isCancelling || animatingCard !== null}
                         onClick={() => void handleCancel(booking)}
                         className="rounded-xl border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                       >
