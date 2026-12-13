@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
+import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
 
 interface LoginLocationState {
@@ -148,16 +149,14 @@ export function LoginPage() {
               >
                 Password
               </label>
-              <input
+              <PasswordInput
                 id="login-password"
-                type="password"
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
                 placeholder="Enter your password"
-                className="mt-1.5 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
               />
               {fieldErrors.password && (
                 <p id="login-password-error" className="mt-1.5 text-xs font-medium text-red-700">

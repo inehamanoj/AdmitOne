@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
+import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -182,16 +183,14 @@ export function RegisterPage() {
               >
                 Password
               </label>
-              <input
+              <PasswordInput
                 id="register-password"
-                type="password"
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={fieldErrors.password ? 'register-password-error' : undefined}
                 placeholder="At least 8 characters"
-                className="mt-1.5 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
               />
               {fieldErrors.password && (
                 <p id="register-password-error" className="mt-1.5 text-xs font-medium text-red-700">
@@ -207,9 +206,8 @@ export function RegisterPage() {
               >
                 Confirm password
               </label>
-              <input
+              <PasswordInput
                 id="register-confirm-password"
-                type="password"
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
@@ -218,7 +216,6 @@ export function RegisterPage() {
                   fieldErrors.confirmPassword ? 'register-confirm-password-error' : undefined
                 }
                 placeholder="Re-enter your password"
-                className="mt-1.5 w-full rounded-xl border border-[#DDD7CC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#A8A29E] focus:border-[#D94E28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D94E28]/20"
               />
               {fieldErrors.confirmPassword && (
                 <p
