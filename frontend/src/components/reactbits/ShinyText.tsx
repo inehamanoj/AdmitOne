@@ -123,8 +123,8 @@ const supportsBackgroundClipText = (): boolean => {
 const ShinyText = ({
   text,
   children,
-  color = 'var(--ink, #121417)',
-  shineColor = 'var(--accent, #1e3a5f)',
+  color = 'var(--ink, #1f1814)',
+  shineColor = 'var(--accent, #82202e)',
   speed = 2,
   delay = 0,
   angle = 120,

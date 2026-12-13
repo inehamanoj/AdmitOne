@@ -94,7 +94,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
         </dl>
       </div>
 
-      <div className="mt-auto space-y-3.5 border-t border-border bg-surface-raised px-5 py-4">
+      <div className="mt-auto space-y-3.5 border-t border-border px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
