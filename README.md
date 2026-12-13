@@ -229,13 +229,15 @@ All React Bits components below include `OptionalEffectBoundary.tsx` (a local Re
 
 ## Screenshots
 
-> **Note:** Screenshot files have not yet been captured in `docs/screenshots/`. Add the following screenshots to `docs/screenshots/` before final submission:
-
-- ![Login screen](docs/screenshots/01-login.png) — *Login screen with password visibility toggle and validation states.*
-- ![Upcoming events dashboard](docs/screenshots/02-events-dashboard.png) — *Upcoming events ticket grid with search bar, collapsible filters, and theme toggle.*
-- ![Ticket booking modal](docs/screenshots/03-booking-modal.png) — *Ticket booking modal showing quantity selection, live total calculation, and confirmation feedback.*
-- ![My bookings page](docs/screenshots/04-my-bookings.png) — *My Bookings view showing confirmed/cancelled bookings and owner-only cancel action.*
-- ![Admin event management](docs/screenshots/05-admin-events.png) — *Admin dashboard for creating, editing, deleting events, and adding seats.*
+- **Sign In** — ![Sign in page](docs/Screenshots/Sign_in%20page.png)
+- **Create Account** — ![Create account page](docs/Screenshots/Create_account.png)
+- **Events Dashboard (Light Theme)** — ![Events page](docs/Screenshots/Events_page.png)
+- **Events Dashboard (Dark Theme)** — ![Events dark theme](docs/Screenshots/events%20dark%20theme.png)
+- **Book Ticket Modal** — ![Book ticket modal](docs/Screenshots/Book%20ticket.png)
+- **Booking Confirmation** — ![After booking toast and updated seats](docs/Screenshots/After%20booking.png)
+- **My Bookings (Light Theme)** — ![Bookings page](docs/Screenshots/Bookings%20page.png)
+- **My Bookings (Dark Theme)** — ![Bookings dark theme](docs/Screenshots/Bookings%20dark%20theme.png)
+- **Cancelled Booking** — ![When ticket is cancelled](docs/Screenshots/when%20ticket%20canceled.png)
 
 ---
 
