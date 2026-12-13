@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, type CSSProperties, type FocusEvent } from 'react';
 import { useToast, type ToastItemData } from '../context/ToastContext';
+import BlurText from './reactbits/BlurText';
+import { OptionalEffectBoundary } from './reactbits/OptionalEffectBoundary';
 
 const AUTO_DISMISS_MS = 4000;
 
@@ -155,7 +157,23 @@ function ToastCard({ toast, onDismiss }: ToastCardProps) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-extrabold leading-snug text-[#141413]">{toast.headline}</p>
+          <OptionalEffectBoundary
+            fallback={
+              <p className="text-sm font-extrabold leading-snug text-[#141413]">{toast.headline}</p>
+            }
+          >
+            <BlurText
+              text={toast.headline}
+              trigger="load"
+              animateBy="words"
+              direction="bottom"
+              delay={45}
+              stepDuration={0.22}
+              blur={6}
+              distance={10}
+              className="text-sm font-extrabold leading-snug text-[#141413]"
+            />
+          </OptionalEffectBoundary>
           <p className="mt-1 text-xs font-medium text-[#57534E]">
             <span className="tabular-nums font-semibold text-[#141413]">
               {toast.tickets} {ticketLabel}

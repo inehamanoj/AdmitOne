@@ -1,6 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { bookEvent } from '../api/bookings';
 import { ApiError } from '../api/client';
+import { useBookingSpark } from '../context/SparkContext';
 import { useToast } from '../context/ToastContext';
 import type { BookingItem, EventItem } from '../types/api';
 import { formatLocalDateTime, formatPriceFromCents } from '../utils/format';
@@ -13,6 +14,8 @@ interface BookingModalProps {
 
 export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
   const { showToast } = useToast();
+  const { triggerBookingSpark } = useBookingSpark();
+  const submitButtonRef = useRef<HTMLButtonElement | null>(null);
   const [ticketsInput, setTicketsInput] = useState('1');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -67,6 +70,11 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
     setIsSubmitting(true);
     try {
       const booking = await bookEvent(event.id, tickets);
+      const rect = submitButtonRef.current?.getBoundingClientRect();
+      triggerBookingSpark(
+        rect ? rect.left + rect.width / 2 : undefined,
+        rect ? rect.top + rect.height / 2 : undefined,
+      );
       showToast({ eventName: event.name, tickets });
       onBooked(booking, event);
     } catch (err: unknown) {
@@ -197,6 +205,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
               Cancel
             </button>
             <button
+              ref={submitButtonRef}
               type="submit"
               disabled={isSubmitting}
               className="rounded-xl bg-[#D94E28] px-5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#BE3F1D] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"

@@ -4,6 +4,8 @@ import { ApiError } from '../api/client';
 import { listUpcomingEvents, searchEvents } from '../api/events';
 import { BookingModal } from '../components/BookingModal';
 import { EventCard } from '../components/EventCard';
+import { OptionalEffectBoundary } from '../components/reactbits/OptionalEffectBoundary';
+import ShinyText from '../components/reactbits/ShinyText';
 import type { BookingItem, EventCategoryInput, EventItem, EventSearchQuery } from '../types/api';
 import { EVENT_CATEGORY_OPTIONS, formatPriceFromCents } from '../utils/format';
 
@@ -200,7 +202,16 @@ export function EventsPage() {
             Box Office Schedule
           </p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#141413]">
-            Upcoming Events
+            <OptionalEffectBoundary fallback="Upcoming Events">
+              <ShinyText
+                text="Upcoming Events"
+                color="#141413"
+                shineColor="#D94E28"
+                speed={1.6}
+                shineWidth={45}
+                trigger="view"
+              />
+            </OptionalEffectBoundary>
           </h1>
         </div>
         {!isLoading && !errorMessage && (

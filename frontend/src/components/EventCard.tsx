@@ -5,6 +5,8 @@ import {
   formatLocalTime,
   formatPriceFromCents,
 } from '../utils/format';
+import { OptionalEffectBoundary } from './reactbits/OptionalEffectBoundary';
+import SpotlightCard from './reactbits/SpotlightCard';
 
 interface EventCardProps {
   event: EventItem;
@@ -22,8 +24,8 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
   const isBookingDisabled = hasStarted || isSoldOut;
   const disabledReason = hasStarted ? 'Event started' : isSoldOut ? 'Sold out' : null;
 
-  return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xs transition-all hover:border-[#B9B0A0] hover:shadow-md">
+  const cardBody = (
+    <>
       <div className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
@@ -124,6 +126,26 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
           {disabledReason ?? 'Book tickets'}
         </button>
       </div>
+    </>
+  );
+
+  return (
+    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xs transition-all hover:border-[#B9B0A0] hover:shadow-md">
+      <OptionalEffectBoundary
+        fallback={<div className="flex flex-1 flex-col justify-between">{cardBody}</div>}
+      >
+        <SpotlightCard
+          theme="light"
+          spotlightColor="#D94E28"
+          intensity={0.24}
+          borderGlow={0.85}
+          spotlightSize={240}
+          flare={false}
+          className="flex flex-1 flex-col justify-between rounded-2xl"
+        >
+          {cardBody}
+        </SpotlightCard>
+      </OptionalEffectBoundary>
     </article>
   );
 }
