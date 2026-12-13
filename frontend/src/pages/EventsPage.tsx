@@ -209,8 +209,8 @@ export function EventsPage() {
     );
   };
 
-  const shinyBaseColor = theme === 'dark' ? '#F5EFE4' : '#1F1814';
-  const shinyAccentColor = theme === 'dark' ? '#EDA32A' : '#82202E';
+  const shinyBaseColor = theme === 'dark' ? '#F2F3F5' : '#121417';
+  const shinyAccentColor = theme === 'dark' ? '#8FB4E3' : '#1E3A5F';
 
   return (
     <div className="space-y-6">
