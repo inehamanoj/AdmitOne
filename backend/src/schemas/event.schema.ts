@@ -22,5 +22,13 @@ export const createEventSchema = z.object({
  */
 export const updateEventSchema = createEventSchema.partial();
 
+/**
+ * Schema for POST /api/events/:id/add-seats request body.
+ */
+export const addSeatsSchema = z.object({
+  seats: z.number().int().min(1),
+});
+
 export type CreateEventSchemaInput = z.infer<typeof createEventSchema>;
 export type UpdateEventSchemaInput = z.infer<typeof updateEventSchema>;
+export type AddSeatsSchemaInput = z.infer<typeof addSeatsSchema>;

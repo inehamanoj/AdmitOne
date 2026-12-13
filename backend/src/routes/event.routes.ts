@@ -14,6 +14,15 @@ export function createEventRouter(eventController: EventController): Router {
     eventController.create(req, res, next),
   );
   router.get('/', requireAuth, (req, res, next) => eventController.listUpcoming(req, res, next));
+  router.put('/:id', requireAuth, requireRole(Role.ADMIN), (req, res, next) =>
+    eventController.update(req, res, next),
+  );
+  router.delete('/:id', requireAuth, requireRole(Role.ADMIN), (req, res, next) =>
+    eventController.remove(req, res, next),
+  );
+  router.post('/:id/add-seats', requireAuth, requireRole(Role.ADMIN), (req, res, next) =>
+    eventController.addSeats(req, res, next),
+  );
 
   return router;
 }

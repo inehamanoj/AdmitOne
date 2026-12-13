@@ -4,7 +4,7 @@ import {
   type EventCategory,
   type PrismaClient,
 } from '../generated/prisma/client';
-import { ConflictError } from '../errors/app.error';
+import { ConflictError, NotFoundError } from '../errors/app.error';
 
 export interface CreateEventRecordInput {
   code: string;
@@ -16,9 +16,26 @@ export interface CreateEventRecordInput {
   seatsAvailable: number;
 }
 
+export type UpdateEventRecordInput = Partial<CreateEventRecordInput>;
+
 export interface EventRepository {
   create(data: CreateEventRecordInput): Promise<Event>;
   findUpcoming(now: Date): Promise<Event[]>;
+  update(id: string, data: UpdateEventRecordInput): Promise<Event>;
+  delete(id: string): Promise<void>;
+  addSeats(id: string, seats: number): Promise<Event>;
+}
+
+function mapPrismaEventError(err: unknown): never {
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    if (err.code === 'P2002') {
+      throw new ConflictError('An event with this code already exists');
+    }
+    if (err.code === 'P2025') {
+      throw new NotFoundError('Event not found');
+    }
+  }
+  throw err;
 }
 
 /**
@@ -40,10 +57,7 @@ export function createEventRepository(prisma: PrismaClient): EventRepository {
           },
         });
       } catch (err: unknown) {
-        if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
-          throw new ConflictError('An event with this code already exists');
-        }
-        throw err;
+        mapPrismaEventError(err);
       }
     },
 
@@ -58,6 +72,42 @@ export function createEventRepository(prisma: PrismaClient): EventRepository {
           dateTime: 'asc',
         },
       });
+    },
+
+    async update(id: string, data: UpdateEventRecordInput): Promise<Event> {
+      try {
+        return await prisma.event.update({
+          where: { id },
+          data,
+        });
+      } catch (err: unknown) {
+        mapPrismaEventError(err);
+      }
+    },
+
+    async delete(id: string): Promise<void> {
+      try {
+        await prisma.event.delete({
+          where: { id },
+        });
+      } catch (err: unknown) {
+        mapPrismaEventError(err);
+      }
+    },
+
+    async addSeats(id: string, seats: number): Promise<Event> {
+      try {
+        return await prisma.event.update({
+          where: { id },
+          data: {
+            seatsAvailable: {
+              increment: seats,
+            },
+          },
+        });
+      } catch (err: unknown) {
+        mapPrismaEventError(err);
+      }
     },
   };
 }
