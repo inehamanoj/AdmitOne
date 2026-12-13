@@ -4,31 +4,16 @@ import { ApiError } from '../api/client';
 import { listUpcomingEvents, searchEvents } from '../api/events';
 import { BookingModal } from '../components/BookingModal';
 import { EventCard } from '../components/EventCard';
+import {
+  EventSearchPanel,
+  INITIAL_FILTERS,
+  type FilterFormState,
+} from '../components/EventSearchPanel';
 import { OptionalEffectBoundary } from '../components/reactbits/OptionalEffectBoundary';
 import ShinyText from '../components/reactbits/ShinyText';
 import { useTheme } from '../context/ThemeContext';
-import type { BookingItem, EventCategoryInput, EventItem, EventSearchQuery } from '../types/api';
-import { EVENT_CATEGORY_OPTIONS, formatPriceFromCents } from '../utils/format';
-
-interface FilterFormState {
-  name: string;
-  venue: string;
-  category: '' | EventCategoryInput;
-  fromDate: string;
-  toDate: string;
-  minPriceDollars: string;
-  maxPriceDollars: string;
-}
-
-const INITIAL_FILTERS: FilterFormState = {
-  name: '',
-  venue: '',
-  category: '',
-  fromDate: '',
-  toDate: '',
-  minPriceDollars: '',
-  maxPriceDollars: '',
-};
+import type { BookingItem, EventItem, EventSearchQuery } from '../types/api';
+import { formatPriceFromCents } from '../utils/format';
 
 function parseDollarsToCents(raw: string): number | null {
   const trimmed = raw.trim();
@@ -101,11 +86,11 @@ export function EventsPage() {
     return () => controller.abort();
   }, []);
 
-  const buildSearchQuery = (): EventSearchQuery | null => {
+  const buildSearchQuery = (targetFilters: FilterFormState = filters): EventSearchQuery | null => {
     setFilterError(null);
 
-    const minCents = parseDollarsToCents(filters.minPriceDollars);
-    const maxCents = parseDollarsToCents(filters.maxPriceDollars);
+    const minCents = parseDollarsToCents(targetFilters.minPriceDollars);
+    const maxCents = parseDollarsToCents(targetFilters.maxPriceDollars);
 
     if (Number.isNaN(minCents) || Number.isNaN(maxCents)) {
       setFilterError('Price filters must be non-negative numbers.');
@@ -117,20 +102,20 @@ export function EventsPage() {
       return null;
     }
 
-    if (filters.fromDate && filters.toDate && filters.fromDate > filters.toDate) {
+    if (targetFilters.fromDate && targetFilters.toDate && targetFilters.fromDate > targetFilters.toDate) {
       setFilterError('Start date cannot be after end date.');
       return null;
     }
 
     const query: EventSearchQuery = {};
-    if (filters.name.trim()) query.name = filters.name.trim();
-    if (filters.venue.trim()) query.venue = filters.venue.trim();
-    if (filters.category) query.category = filters.category;
-    if (filters.fromDate) {
-      query.from = new Date(`${filters.fromDate}T00:00:00`).toISOString();
+    if (targetFilters.name.trim()) query.name = targetFilters.name.trim();
+    if (targetFilters.venue.trim()) query.venue = targetFilters.venue.trim();
+    if (targetFilters.category) query.category = targetFilters.category;
+    if (targetFilters.fromDate) {
+      query.from = new Date(`${targetFilters.fromDate}T00:00:00`).toISOString();
     }
-    if (filters.toDate) {
-      query.to = new Date(`${filters.toDate}T23:59:59.999`).toISOString();
+    if (targetFilters.toDate) {
+      query.to = new Date(`${targetFilters.toDate}T23:59:59.999`).toISOString();
     }
     if (minCents !== null) query.minPrice = minCents;
     if (maxCents !== null) query.maxPrice = maxCents;
@@ -138,13 +123,7 @@ export function EventsPage() {
     return query;
   };
 
-  const handleSearch = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const query = buildSearchQuery();
-    if (!query) {
-      return;
-    }
-
+  const runSearch = async (query: EventSearchQuery) => {
     setIsLoading(true);
     setErrorMessage(null);
     try {
@@ -158,10 +137,44 @@ export function EventsPage() {
     }
   };
 
+  const handleSearch = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = buildSearchQuery(filters);
+    if (!query) {
+      return;
+    }
+
+    await runSearch(query);
+  };
+
   const handleReset = () => {
     setFilters(INITIAL_FILTERS);
     setFilterError(null);
     void loadUpcoming();
+  };
+
+  const handleRemoveFilter = (key: keyof FilterFormState) => {
+    const nextFilters: FilterFormState = {
+      ...filters,
+      [key]: '',
+    };
+    setFilters(nextFilters);
+    setFilterError(null);
+
+    if (!hasSearched) {
+      return;
+    }
+
+    const hasRemaining = Object.values(nextFilters).some((val) => val.trim() !== '');
+    if (!hasRemaining) {
+      void loadUpcoming();
+      return;
+    }
+
+    const query = buildSearchQuery(nextFilters);
+    if (query) {
+      void runSearch(query);
+    }
   };
 
   const handleRetry = () => {
@@ -254,166 +267,15 @@ export function EventsPage() {
         </div>
       )}
 
-      <section
-        aria-label="Search and filter events"
-        className="rounded-2xl border border-border bg-surface p-4 shadow-card transition-colors motion-reduce:transition-none sm:p-5"
-      >
-        <form onSubmit={handleSearch} className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <label htmlFor="filter-name" className="block text-xs font-semibold text-ink-muted">
-                Event name
-              </label>
-              <input
-                id="filter-name"
-                type="text"
-                value={filters.name}
-                onChange={(e) => setFilters((prev) => ({ ...prev, name: e.target.value }))}
-                placeholder="Symphony, Summit..."
-                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="filter-venue" className="block text-xs font-semibold text-ink-muted">
-                Venue
-              </label>
-              <input
-                id="filter-venue"
-                type="text"
-                value={filters.venue}
-                onChange={(e) => setFilters((prev) => ({ ...prev, venue: e.target.value }))}
-                placeholder="Arena, Playhouse..."
-                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-category"
-                className="block text-xs font-semibold text-ink-muted"
-              >
-                Category
-              </label>
-              <select
-                id="filter-category"
-                value={filters.category}
-                onChange={(e) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    category: e.target.value as FilterFormState['category'],
-                  }))
-                }
-                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
-              >
-                <option value="">All categories</option>
-                {EVENT_CATEGORY_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label
-                  htmlFor="filter-min-price"
-                  className="block text-xs font-semibold text-ink-muted"
-                >
-                  Min ($)
-                </label>
-                <input
-                  id="filter-min-price"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={filters.minPriceDollars}
-                  onChange={(e) =>
-                    setFilters((prev) => ({ ...prev, minPriceDollars: e.target.value }))
-                  }
-                  placeholder="0"
-                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="filter-max-price"
-                  className="block text-xs font-semibold text-ink-muted"
-                >
-                  Max ($)
-                </label>
-                <input
-                  id="filter-max-price"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={filters.maxPriceDollars}
-                  onChange={(e) =>
-                    setFilters((prev) => ({ ...prev, maxPriceDollars: e.target.value }))
-                  }
-                  placeholder="250"
-                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-              <div>
-                <label htmlFor="filter-from" className="block text-xs font-semibold text-ink-muted">
-                  From date
-                </label>
-                <input
-                  id="filter-from"
-                  type="date"
-                  value={filters.fromDate}
-                  onChange={(e) => setFilters((prev) => ({ ...prev, fromDate: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="filter-to" className="block text-xs font-semibold text-ink-muted">
-                  To date
-                </label>
-                <input
-                  id="filter-to"
-                  type="date"
-                  value={filters.toDate}
-                  onChange={(e) => setFilters((prev) => ({ ...prev, toDate: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted transition-colors motion-reduce:transition-none hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-              >
-                Reset
-              </button>
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="rounded-xl bg-ink px-5 py-2 text-sm font-semibold text-bg transition-colors motion-reduce:transition-none hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-              >
-                Search events
-              </button>
-            </div>
-          </div>
-
-          {filterError && (
-            <p role="alert" className="text-xs font-medium text-danger">
-              {filterError}
-            </p>
-          )}
-        </form>
-      </section>
+      <EventSearchPanel
+        filters={filters}
+        isLoading={isLoading}
+        filterError={filterError}
+        onChange={setFilters}
+        onSubmit={handleSearch}
+        onRemoveFilter={handleRemoveFilter}
+        onClearAll={handleReset}
+      />
 
       {isLoading ? (
         <div
