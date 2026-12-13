@@ -87,3 +87,34 @@ export const EVENT_CATEGORY_OPTIONS: ReadonlyArray<{
   { value: 'sports', label: 'Sports' },
   { value: 'theatre', label: 'Theatre' },
 ];
+
+export function categoryToInput(category: EventCategory): EventCategoryInput {
+  switch (category) {
+    case 'CONCERT':
+      return 'concert';
+    case 'CONFERENCE':
+      return 'conference';
+    case 'SPORTS':
+      return 'sports';
+    case 'THEATRE':
+      return 'theatre';
+  }
+}
+
+/**
+ * Formats a UTC ISO timestamp as YYYY-MM-DDTHH:mm in the user's local timezone
+ * for <input type="datetime-local">.
+ */
+export function toLocalDateTimeInputValue(isoString: string): string {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const year = date.getFullYear();
+  const month = pad(date.getMonth() + 1);
+  const day = pad(date.getDate());
+  const hours = pad(date.getHours());
+  const minutes = pad(date.getMinutes());
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
+}

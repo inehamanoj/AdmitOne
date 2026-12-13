@@ -1,4 +1,9 @@
-import type { EventItem, EventSearchQuery } from '../types/api';
+import type {
+  CreateEventPayload,
+  EventItem,
+  EventSearchQuery,
+  UpdateEventPayload,
+} from '../types/api';
 import { apiRequest } from './client';
 
 export function listUpcomingEvents(signal?: AbortSignal): Promise<EventItem[]> {
@@ -19,4 +24,31 @@ export function searchEvents(query: EventSearchQuery, signal?: AbortSignal): Pro
   const queryString = params.toString();
   const path = queryString.length > 0 ? `/events/search?${queryString}` : '/events/search';
   return apiRequest<EventItem[]>(path, { signal });
+}
+
+export function createEvent(payload: CreateEventPayload): Promise<EventItem> {
+  return apiRequest<EventItem>('/events', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+export function updateEvent(id: string, payload: UpdateEventPayload): Promise<EventItem> {
+  return apiRequest<EventItem>(`/events/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: payload,
+  });
+}
+
+export async function deleteEvent(id: string): Promise<void> {
+  await apiRequest<unknown>(`/events/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+}
+
+export function addEventSeats(id: string, seats: number): Promise<EventItem> {
+  return apiRequest<EventItem>(`/events/${encodeURIComponent(id)}/add-seats`, {
+    method: 'POST',
+    body: { seats },
+  });
 }

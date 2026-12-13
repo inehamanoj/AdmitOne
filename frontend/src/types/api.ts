@@ -82,6 +82,18 @@ export interface BookingWithEvent extends BookingItem {
   event: BookingEventSummary;
 }
 
+export interface CreateEventPayload {
+  code: string;
+  name: string;
+  venue: string;
+  category: EventCategoryInput;
+  dateTime: string;
+  price: number;
+  seatsAvailable: number;
+}
+
+export type UpdateEventPayload = Partial<CreateEventPayload>;
+
 export interface ApiErrorBody {
   error: {
     code: string;

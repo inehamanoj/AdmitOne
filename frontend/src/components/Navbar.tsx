@@ -43,6 +43,11 @@ export function Navbar() {
           <NavLink to="/bookings" className={navLinkClass}>
             My Bookings
           </NavLink>
+          {isAdmin && (
+            <NavLink to="/admin" className={navLinkClass}>
+              Admin
+            </NavLink>
+          )}
         </nav>
 
         <div className="hidden items-center gap-3 sm:flex">
@@ -99,6 +104,11 @@ export function Navbar() {
             <NavLink to="/bookings" className={navLinkClass} onClick={() => setMenuOpen(false)}>
               My Bookings
             </NavLink>
+            {isAdmin && (
+              <NavLink to="/admin" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+                Admin
+              </NavLink>
+            )}
           </nav>
           <div className="mt-3 flex items-center justify-between border-t border-[#DDD7CC] pt-3">
             {user && (
