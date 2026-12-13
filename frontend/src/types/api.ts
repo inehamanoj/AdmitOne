@@ -56,6 +56,32 @@ export interface EventSearchQuery {
   maxPrice?: number;
 }
 
+export type BookingStatus = 'CONFIRMED' | 'CANCELLED';
+
+export interface BookingItem {
+  id: string;
+  userId: string;
+  eventId: string;
+  tickets: number;
+  totalPrice: number;
+  bookedAt: string;
+  status: BookingStatus;
+}
+
+export interface BookingEventSummary {
+  id: string;
+  code: string;
+  name: string;
+  venue: string;
+  category: EventCategory;
+  dateTime: string;
+  price: number;
+}
+
+export interface BookingWithEvent extends BookingItem {
+  event: BookingEventSummary;
+}
+
 export interface ApiErrorBody {
   error: {
     code: string;

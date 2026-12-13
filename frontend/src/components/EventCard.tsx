@@ -8,12 +8,19 @@ import {
 
 interface EventCardProps {
   event: EventItem;
+  nowMs: number;
+  onBook: (event: EventItem) => void;
 }
 
-export function EventCard({ event }: EventCardProps) {
+export function EventCard({ event, nowMs, onBook }: EventCardProps) {
   const categoryMeta = EVENT_CATEGORY_META[event.category];
+  const eventTimeMs = new Date(event.dateTime).getTime();
+  const hasStarted = !Number.isNaN(eventTimeMs) && eventTimeMs <= nowMs;
   const isSoldOut = event.seatsAvailable <= 0;
   const isLowSeats = event.seatsAvailable > 0 && event.seatsAvailable <= 10;
+
+  const isBookingDisabled = hasStarted || isSoldOut;
+  const disabledReason = hasStarted ? 'Event started' : isSoldOut ? 'Sold out' : null;
 
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DDD7CC] bg-white shadow-xs transition-all hover:border-[#B9B0A0] hover:shadow-md">
@@ -77,7 +84,7 @@ export function EventCard({ event }: EventCardProps) {
       </div>
 
       {/* Perforated ticket-stub divider */}
-      <div className="relative border-t border-dashed border-[#DDD7CC] bg-[#FAF8F4] px-5 py-3.5">
+      <div className="relative space-y-3.5 border-t border-dashed border-[#DDD7CC] bg-[#FAF8F4] px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
@@ -107,6 +114,15 @@ export function EventCard({ event }: EventCardProps) {
             )}
           </div>
         </div>
+
+        <button
+          type="button"
+          disabled={isBookingDisabled}
+          onClick={() => onBook(event)}
+          className="w-full rounded-xl bg-[#D94E28] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#BE3F1D] disabled:cursor-not-allowed disabled:bg-[#E7E2D8] disabled:text-[#78716C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+        >
+          {disabledReason ?? 'Book tickets'}
+        </button>
       </div>
     </article>
   );

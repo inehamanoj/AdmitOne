@@ -40,6 +40,9 @@ export function Navbar() {
           <NavLink to="/events" className={navLinkClass}>
             Events
           </NavLink>
+          <NavLink to="/bookings" className={navLinkClass}>
+            My Bookings
+          </NavLink>
         </nav>
 
         <div className="hidden items-center gap-3 sm:flex">
@@ -92,6 +95,9 @@ export function Navbar() {
           <nav aria-label="Mobile" className="flex flex-col gap-1.5">
             <NavLink to="/events" className={navLinkClass} onClick={() => setMenuOpen(false)}>
               Events
+            </NavLink>
+            <NavLink to="/bookings" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+              My Bookings
             </NavLink>
           </nav>
           <div className="mt-3 flex items-center justify-between border-t border-[#DDD7CC] pt-3">

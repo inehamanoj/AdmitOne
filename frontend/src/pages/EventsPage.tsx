@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { listUpcomingEvents, searchEvents } from '../api/events';
+import { BookingModal } from '../components/BookingModal';
 import { EventCard } from '../components/EventCard';
-import type { EventCategoryInput, EventItem, EventSearchQuery } from '../types/api';
-import { EVENT_CATEGORY_OPTIONS } from '../utils/format';
+import type { BookingItem, EventCategoryInput, EventItem, EventSearchQuery } from '../types/api';
+import { EVENT_CATEGORY_OPTIONS, formatPriceFromCents } from '../utils/format';
 
 interface FilterFormState {
   name: string;
@@ -44,6 +46,16 @@ export function EventsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [bookingSuccess, setBookingSuccess] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 30_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const loadUpcoming = useCallback(async (signal?: AbortSignal) => {
     setIsLoading(true);
@@ -166,6 +178,20 @@ export function EventsPage() {
     void loadUpcoming();
   };
 
+  const handleBooked = (booking: BookingItem, bookedEvent: EventItem) => {
+    setEvents((prev) =>
+      prev.map((item) =>
+        item.id === bookedEvent.id
+          ? { ...item, seatsAvailable: Math.max(0, item.seatsAvailable - booking.tickets) }
+          : item,
+      ),
+    );
+    setSelectedEvent(null);
+    setBookingSuccess(
+      `Booked ${booking.tickets} ${booking.tickets === 1 ? 'ticket' : 'tickets'} for ${bookedEvent.name} (${formatPriceFromCents(booking.totalPrice)}).`,
+    );
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -183,6 +209,30 @@ export function EventsPage() {
           </p>
         )}
       </div>
+
+      {bookingSuccess && (
+        <div
+          role="status"
+          className="flex flex-col gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span className="font-medium">{bookingSuccess}</span>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/bookings"
+              className="font-semibold text-emerald-800 underline hover:text-emerald-950"
+            >
+              View My Bookings
+            </Link>
+            <button
+              type="button"
+              onClick={() => setBookingSuccess(null)}
+              className="text-xs font-semibold text-emerald-700 hover:text-emerald-950"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
 
       <section
         aria-label="Search and filter events"
@@ -400,9 +450,25 @@ export function EventsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((eventItem) => (
-            <EventCard key={eventItem.id} event={eventItem} />
+            <EventCard
+              key={eventItem.id}
+              event={eventItem}
+              nowMs={nowMs}
+              onBook={(eventToBook) => {
+                setBookingSuccess(null);
+                setSelectedEvent(eventToBook);
+              }}
+            />
           ))}
         </div>
+      )}
+
+      {selectedEvent && (
+        <BookingModal
+          event={selectedEvent}
+          onClose={() => setSelectedEvent(null)}
+          onBooked={handleBooked}
+        />
       )}
     </div>
   );
