@@ -249,11 +249,23 @@ Not deployed.
 
 ## My AI Usage
 
-> **[PLACEHOLDER — TO BE COMPLETED BY THE HUMAN AUTHOR IN THEIR OWN WORDS]**
->
-> Please replace this placeholder before submission using your notes in `docs/ai-notes.md` and the raw session logs in `prompts/`. Cover:
->
-> - **Tools used**: Which AI assistant(s) and model(s) were used across the project.
-> - **What each was used for**: How AI assisted across backend TDD slices (RED/GREEN/REFACTOR), database schema/migrations/seed, frontend SPA implementation, and visual/theme polish.
-> - **What went wrong**: Specific failures and course-corrections (for example: the over-broad registration GREEN commit, the reindented repository diff, parallel Vitest database races before `--no-file-parallelism`, sandbox/working-directory permission issues, and reverted visual experiments).
-> - **What was verified by hand**: Which RED failure outputs, test suites, lint/typecheck/build checks, database states, diffs, and browser flows you reviewed and verified personally.
+Before coding, I researched booking platforms like BookMyShow and listed the features the assessment required. I used Claude to plan the work and to write detailed prompts for Antigravity. I chose this approach because I found that giving Antigravity short, vague instructions made it guess and hallucinate. Each prompt listed the exact files to change, the steps to follow, and what not to touch. Antigravity then wrote the code, and I checked each result before moving on.
+
+I will tell you about my journey here:
+
+1. So first when I got the assessment, I thought about how we can actually implement this. I searched many event booking sites online like BookMyShow
+2. I understand some important features that should be mentioned strictly
+3. Chatted with claude to plan the work, write prompts, and check the results.
+4. Discussed with Antigravity about my project. 
+
+I used AI for three parts. For the backend, I used it to write the tests first (RED) and then the code to make them pass (GREEN). For the database, it helped with the Prisma schema, migrations, and the seed script. For the frontend, it helped build the React pages and then the visual changes, such as the theme and the responsive layout.
+
+The AI made mistakes, and I had to correct them. In the registration step, the AI wrote the whole registration layer in one commit, even though only one test existed. I found this when I reviewed the commit history. I did not rewrite the history. I added tests for the extra behaviour afterwards. In the duplicate email step, the git diff looked like code was deleted, but the code had only moved inside a try/catch block. I checked the file and confirmed the behaviour was correct. Some test runs failed randomly because test files shared the same database at the same time, so I changed the test command to run the files one by one. Some visual experiments did not look good, so I reverted them.
+
+I checked the work myself. In each RED step, I read the failure output to make sure the test failed for the right reason, not because of a setup error. I ran the test suite, typecheck, lint, and build. For the booking rules, I checked the database state and the concurrency test where two users book the last seat. The frontend has no automated tests, so I tested the main flows by hand in the browser: register, login, search, book, cancel, and admin edits, on desktop and phone sizes.
+
+I made some decisions myself. I stored prices as whole cents to avoid decimal errors. I used a database increment for seat counts instead of reading and writing the number. Near the end, when time was short, I combined the RED and GREEN steps for search filters, but kept them as separate commits. If I had more time, I would write my own test plan before asking the AI for code, and keep each prompt smaller from the start.
+
+You can see the chat sessions in the prompts/ folder (actually I started to export and save that after some time. So the first chat sessions will be missing)
+
+I used AI to help edit the English in this section.
