@@ -161,7 +161,7 @@ export function MyBookingsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 overflow-x-clip">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
@@ -210,7 +210,7 @@ export function MyBookingsPage() {
       {actionFeedback && (
         <div
           role={actionFeedback.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-medium ${
+          className={`flex flex-col gap-2 rounded-2xl border px-4 py-3 text-sm font-medium sm:flex-row sm:items-center sm:justify-between ${
             actionFeedback.type === 'success'
               ? 'border-success-border bg-success-surface text-success-surface-ink'
               : 'border-danger-border bg-danger-surface text-danger-surface-ink'
@@ -220,7 +220,7 @@ export function MyBookingsPage() {
           <button
             type="button"
             onClick={() => setActionFeedback(null)}
-            className="text-xs font-semibold underline"
+            className="inline-flex min-h-11 shrink-0 items-center self-start text-xs font-semibold underline sm:self-auto"
           >
             Dismiss
           </button>
@@ -249,7 +249,7 @@ export function MyBookingsPage() {
           <button
             type="button"
             onClick={() => void loadBookings()}
-            className="mt-3 rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Try again
           </button>
@@ -262,7 +262,7 @@ export function MyBookingsPage() {
           </p>
           <Link
             to="/events"
-            className="mt-4 inline-flex rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Browse upcoming events
           </Link>
@@ -307,7 +307,7 @@ export function MyBookingsPage() {
                 }`}
               >
                 <div className="flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">
-                  <div className="space-y-2">
+                  <div className="min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
@@ -328,10 +328,10 @@ export function MyBookingsPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-bold text-ink">{booking.event.name}</h2>
+                    <h2 className="break-words text-lg font-bold text-ink">{booking.event.name}</h2>
 
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
-                      <span className="font-medium text-ink">{booking.event.venue}</span>
+                      <span className="break-words font-medium text-ink">{booking.event.venue}</span>
                       <span className="tabular-nums">
                         Event: {formatLocalDateTime(booking.event.dateTime)}
                       </span>
@@ -341,8 +341,8 @@ export function MyBookingsPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-row items-center justify-between gap-5 border-t border-dashed border-border pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-                    <div className="flex items-center gap-6">
+                  <div className="flex flex-col gap-4 border-t border-dashed border-border pt-4 sm:flex-row sm:items-center sm:justify-between md:shrink-0 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+                    <div className="flex items-center justify-between gap-6 sm:justify-start">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                           Tickets
@@ -366,7 +366,7 @@ export function MyBookingsPage() {
                         type="button"
                         disabled={isCancelling || animatingCard !== null}
                         onClick={() => void handleCancel(booking)}
-                        className="rounded-xl border border-danger-border bg-surface px-4 py-2 text-sm font-semibold text-danger transition-colors motion-reduce:transition-none hover:bg-danger-surface disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                        className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-danger-border bg-surface px-4 py-2 text-sm font-semibold text-danger transition-colors motion-reduce:transition-none hover:bg-danger-surface disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:w-auto"
                       >
                         {isCancelling ? 'Cancelling...' : 'Cancel booking'}
                       </button>

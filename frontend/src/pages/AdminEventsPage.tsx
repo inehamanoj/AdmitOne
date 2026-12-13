@@ -150,7 +150,7 @@ export function AdminEventsPage() {
             setFeedback(null);
             setModalState({ kind: 'create' });
           }}
-          className="inline-flex items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:w-auto"
         >
           + Create event
         </button>
@@ -159,7 +159,7 @@ export function AdminEventsPage() {
       {feedback && (
         <div
           role={feedback.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-medium ${
+          className={`flex flex-col gap-2 rounded-2xl border px-4 py-3 text-sm font-medium sm:flex-row sm:items-center sm:justify-between ${
             feedback.type === 'success'
               ? 'border-success-border bg-success-surface text-success-surface-ink'
               : 'border-danger-border bg-danger-surface text-danger-surface-ink'
@@ -169,7 +169,7 @@ export function AdminEventsPage() {
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-xs font-semibold underline"
+            className="inline-flex min-h-11 shrink-0 items-center self-start text-xs font-semibold underline sm:self-auto"
           >
             Dismiss
           </button>
@@ -197,7 +197,7 @@ export function AdminEventsPage() {
           <button
             type="button"
             onClick={() => void loadEvents()}
-            className="mt-3 rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Try again
           </button>
@@ -211,7 +211,7 @@ export function AdminEventsPage() {
           <button
             type="button"
             onClick={() => setModalState({ kind: 'create' })}
-            className="mt-4 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Create event
           </button>
@@ -230,7 +230,7 @@ export function AdminEventsPage() {
                 className="relative z-10 rounded-2xl border border-border bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${categoryMeta.badgeClass}`}
@@ -241,9 +241,9 @@ export function AdminEventsPage() {
                         {eventItem.code}
                       </span>
                     </div>
-                    <h2 className="text-lg font-bold text-ink">{eventItem.name}</h2>
+                    <h2 className="break-words text-lg font-bold text-ink">{eventItem.name}</h2>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
-                      <span className="font-medium text-ink">{eventItem.venue}</span>
+                      <span className="break-words font-medium text-ink">{eventItem.venue}</span>
                       <span className="tabular-nums">
                         {formatLocalDateTime(eventItem.dateTime)}
                       </span>
@@ -256,10 +256,10 @@ export function AdminEventsPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-3 border-t border-dashed border-border pt-4 sm:flex-row sm:flex-wrap sm:items-center lg:border-t-0 lg:pt-0">
+                  <div className="flex flex-col gap-3 border-t border-dashed border-border pt-4 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:border-t-0 lg:pt-0">
                     <form
                       onSubmit={(e) => void handleAddSeats(e, eventItem)}
-                      className="flex items-center gap-2"
+                      className="flex flex-col gap-2 sm:flex-row sm:items-center"
                     >
                       <label htmlFor={`add-seats-${eventItem.id}`} className="sr-only">
                         Seats to add for {eventItem.name}
@@ -277,12 +277,12 @@ export function AdminEventsPage() {
                             [eventItem.id]: e.target.value,
                           }))
                         }
-                        className="w-24 rounded-xl border border-border bg-surface-subtle px-3 py-1.5 text-sm tabular-nums text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+                        className="min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm tabular-nums text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20 sm:w-24"
                       />
                       <button
                         type="submit"
                         disabled={isAdding}
-                        className="rounded-xl border border-border bg-surface-subtle px-3 py-1.5 text-sm font-semibold text-ink hover:border-ink hover:bg-surface-raised disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                        className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm font-semibold text-ink hover:border-ink hover:bg-surface-raised disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:w-auto"
                       >
                         {isAdding ? 'Adding...' : 'Add seats'}
                       </button>
@@ -295,18 +295,18 @@ export function AdminEventsPage() {
                           setFeedback(null);
                           setModalState({ kind: 'edit', event: eventItem });
                         }}
-                        className="rounded-xl border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink hover:border-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                        className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-ink hover:border-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:flex-initial"
                       >
                         Edit
                       </button>
 
                       {isConfirmingDelete ? (
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-1 items-center gap-2 sm:flex-initial">
                           <button
                             type="button"
                             disabled={isDeleting}
                             onClick={() => void handleDelete(eventItem)}
-                            className="rounded-xl bg-danger-solid px-3 py-1.5 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-danger-solid px-3 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:flex-initial"
                           >
                             {isDeleting ? 'Deleting...' : 'Confirm'}
                           </button>
@@ -314,7 +314,7 @@ export function AdminEventsPage() {
                             type="button"
                             disabled={isDeleting}
                             onClick={() => setConfirmDeleteId(null)}
-                            className="rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink-muted hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-border bg-surface px-2.5 py-2 text-xs font-semibold text-ink-muted hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:flex-initial"
                           >
                             Cancel
                           </button>
@@ -323,7 +323,7 @@ export function AdminEventsPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(eventItem.id)}
-                          className="rounded-xl border border-danger-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-danger hover:bg-danger-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-danger-border bg-surface px-3.5 py-2 text-sm font-semibold text-danger hover:bg-danger-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:flex-initial"
                         >
                           Delete
                         </button>

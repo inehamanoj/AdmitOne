@@ -146,7 +146,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-backdrop p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-backdrop p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="event-form-modal-title"
@@ -156,9 +156,9 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
         }
       }}
     >
-      <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-card">
-        <div className="flex items-center justify-between border-b border-border px-6 py-4">
-          <div>
+      <div className="flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-card sm:max-w-lg">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-4 sm:px-6">
+          <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
               Admin Box Office
             </p>
@@ -171,7 +171,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
             disabled={isSubmitting}
             onClick={onClose}
             aria-label="Close event form"
-            className="rounded-lg p-1.5 text-ink-muted hover:bg-surface-subtle hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <svg
               className="h-5 w-5"
@@ -186,7 +186,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-6">
+        <form onSubmit={handleSubmit} noValidate className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
           {serverError && (
             <div
               role="alert"
@@ -207,7 +207,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                 value={fields.code}
                 onChange={(e) => setFields((prev) => ({ ...prev, code: e.target.value }))}
                 placeholder="EVT-CONCERT-002"
-                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+                className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.code && (
                 <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.code}</p>
@@ -230,7 +230,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                     category: e.target.value as EventCategoryInput,
                   }))
                 }
-                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+                className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               >
                 {EVENT_CATEGORY_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -251,7 +251,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
               value={fields.name}
               onChange={(e) => setFields((prev) => ({ ...prev, name: e.target.value }))}
               placeholder="Summer Jazz Festival"
-              className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+              className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {fieldErrors.name && (
               <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.name}</p>
@@ -268,7 +268,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
               value={fields.venue}
               onChange={(e) => setFields((prev) => ({ ...prev, venue: e.target.value }))}
               placeholder="Grand Philharmonic Hall"
-              className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+              className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {fieldErrors.venue && (
               <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.venue}</p>
@@ -284,7 +284,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
               type="datetime-local"
               value={fields.dateTimeLocal}
               onChange={(e) => setFields((prev) => ({ ...prev, dateTimeLocal: e.target.value }))}
-              className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+              className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {fieldErrors.dateTimeLocal && (
               <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.dateTimeLocal}</p>
@@ -304,7 +304,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                 value={fields.priceDollars}
                 onChange={(e) => setFields((prev) => ({ ...prev, priceDollars: e.target.value }))}
                 placeholder="49.99"
-                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm tabular-nums text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+                className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm tabular-nums text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.priceDollars && (
                 <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.priceDollars}</p>
@@ -322,7 +322,7 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
                 step="1"
                 value={fields.seatsAvailable}
                 onChange={(e) => setFields((prev) => ({ ...prev, seatsAvailable: e.target.value }))}
-                className="mt-1 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm tabular-nums text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+                className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm tabular-nums text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.seatsAvailable && (
                 <p className="mt-1 text-xs font-medium text-danger">
@@ -332,19 +332,19 @@ export function EventFormModal({ mode, initialEvent, onClose, onSaved }: EventFo
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-border pt-4">
+          <div className="flex flex-col gap-2.5 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-end">
             <button
               type="button"
               disabled={isSubmitting}
               onClick={onClose}
-              className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:w-auto"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-xl bg-accent px-5 py-2 text-sm font-semibold text-accent-ink shadow-xs hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-accent px-5 py-2 text-sm font-semibold text-accent-ink shadow-xs hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:w-auto"
             >
               {isSubmitting
                 ? 'Saving...'

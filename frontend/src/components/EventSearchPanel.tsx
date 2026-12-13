@@ -150,8 +150,8 @@ export function EventSearchPanel({
   return (
     <section aria-label="Search and filter events" className="pb-2">
       <form onSubmit={onSubmit} className="space-y-3">
-        <div className="flex flex-col gap-2.5 md:flex-row md:items-center">
-          <div className="relative min-w-0 flex-1">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:flex-nowrap">
+          <div className="relative min-w-0 flex-1 sm:min-w-[11rem]">
             <label htmlFor="filter-name" className="sr-only">
               Search events
             </label>
@@ -176,7 +176,7 @@ export function EventSearchPanel({
             />
           </div>
 
-          <div className="w-full md:w-48 md:shrink-0">
+          <div className="w-full sm:w-44 md:w-48 md:shrink-0">
             <label htmlFor="filter-category" className="sr-only">
               Category
             </label>
@@ -203,7 +203,7 @@ export function EventSearchPanel({
           <button
             type="submit"
             disabled={isLoading}
-            className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:w-auto"
+            className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:w-auto"
           >
             Search
           </button>
@@ -213,7 +213,7 @@ export function EventSearchPanel({
             aria-expanded={isAdvancedOpen}
             aria-controls={ADVANCED_PANEL_ID}
             onClick={() => setIsAdvancedOpen((prev) => !prev)}
-            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 text-sm font-semibold text-ink transition-colors motion-reduce:transition-none hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:w-auto"
+            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 text-sm font-semibold text-ink transition-colors motion-reduce:transition-none hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:w-auto"
           >
             <span>More filters</span>
             {activeAdvancedCount > 0 && (
@@ -241,14 +241,14 @@ export function EventSearchPanel({
             {activeChips.map((chip) => (
               <span
                 key={chip.key}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-surface pl-3 pr-1 text-xs font-medium text-ink"
               >
                 <span>{chip.label}</span>
                 <button
                   type="button"
                   onClick={() => onRemoveFilter(chip.key)}
                   aria-label={chip.removeLabel}
-                  className="inline-flex h-4 w-4 items-center justify-center rounded-full text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                  className="inline-flex h-11 w-11 -mr-1 items-center justify-center rounded-full text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                 >
                   <svg
                     className="h-3 w-3"
@@ -267,7 +267,7 @@ export function EventSearchPanel({
             <button
               type="button"
               onClick={onClearAll}
-              className="rounded-lg px-2 py-1 text-xs font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 py-2 text-xs font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               Clear all
             </button>

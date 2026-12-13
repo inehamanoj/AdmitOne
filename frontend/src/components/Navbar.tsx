@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../hooks/useAuth';
@@ -48,13 +47,12 @@ function ThemeIcon({ isDark }: { isDark: boolean }) {
 export function Navbar() {
   const { user, isAdmin, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const isDark = theme === 'dark';
   const themeToggleLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme';
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
+    `inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
       isActive
         ? 'bg-ink text-bg'
         : 'text-ink-muted hover:text-ink hover:bg-surface-subtle'
@@ -62,10 +60,10 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/95 backdrop-blur transition-colors motion-reduce:transition-none">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:flex-nowrap sm:px-6">
         <Link
           to="/events"
-          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="order-1 flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <span
             aria-hidden="true"
@@ -83,7 +81,10 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1.5 sm:flex">
+        <nav
+          aria-label="Primary"
+          className="order-3 flex w-full flex-wrap items-center gap-1.5 border-t border-border pt-2 sm:order-2 sm:w-auto sm:flex-nowrap sm:border-t-0 sm:pt-0"
+        >
           <NavLink to="/events" className={navLinkClass}>
             Events
           </NavLink>
@@ -97,10 +98,10 @@ export function Navbar() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-2.5 sm:flex">
+        <div className="order-2 flex shrink-0 items-center gap-2 sm:order-3 sm:gap-2.5">
           {user && (
             <span
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+              className={`hidden min-[480px]:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                 isAdmin
                   ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
                   : 'border-border bg-surface-subtle text-ink-muted'
@@ -114,94 +115,19 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={themeToggleLabel}
             title={themeToggleLabel}
-            className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-border bg-surface text-ink transition-colors motion-reduce:transition-none hover:border-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-ink transition-colors motion-reduce:transition-none hover:border-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <ThemeIcon isDark={isDark} />
           </button>
           <button
             type="button"
             onClick={logout}
-            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors motion-reduce:transition-none hover:border-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors motion-reduce:transition-none hover:border-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Log out
           </button>
         </div>
-
-        <button
-          type="button"
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation menu"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-border bg-surface p-2 text-ink sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-        >
-          <svg
-            className="h-5 w-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            aria-hidden="true"
-          >
-            {menuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
       </div>
-
-      {menuOpen && (
-        <div className="border-t border-border bg-bg px-4 py-3 sm:hidden">
-          <nav aria-label="Mobile" className="flex flex-col gap-1.5">
-            <NavLink to="/events" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-              Events
-            </NavLink>
-            <NavLink to="/bookings" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-              My Bookings
-            </NavLink>
-            {isAdmin && (
-              <NavLink to="/admin" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-                Admin
-              </NavLink>
-            )}
-          </nav>
-          <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
-            {user && (
-              <span
-                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                  isAdmin
-                    ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
-                    : 'border-border bg-surface-subtle text-ink-muted'
-                }`}
-              >
-                {isAdmin ? 'Admin' : 'User'}
-              </span>
-            )}
-            <div className="ml-auto flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={themeToggleLabel}
-                title={themeToggleLabel}
-                className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-border bg-surface text-ink transition-colors motion-reduce:transition-none hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-              >
-                <ThemeIcon isDark={isDark} />
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  logout();
-                }}
-                className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors motion-reduce:transition-none hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-              >
-                Log out
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

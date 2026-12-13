@@ -215,7 +215,7 @@ export function EventsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-ink">
             <OptionalEffectBoundary fallback="Events">
               <ShinyText
@@ -245,17 +245,17 @@ export function EventsPage() {
           className="flex flex-col gap-2 rounded-2xl border border-success-border bg-success-surface px-4 py-3 text-sm text-success-surface-ink sm:flex-row sm:items-center sm:justify-between"
         >
           <span className="font-medium">{bookingSuccess}</span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/bookings"
-              className="font-semibold text-success-surface-ink underline hover:opacity-80"
+              className="inline-flex min-h-11 items-center font-semibold text-success-surface-ink underline hover:opacity-80"
             >
               View My Bookings
             </Link>
             <button
               type="button"
               onClick={() => setBookingSuccess(null)}
-              className="text-xs font-semibold text-success-surface-ink hover:opacity-80"
+              className="inline-flex min-h-11 items-center text-xs font-semibold text-success-surface-ink hover:opacity-80"
             >
               Dismiss
             </button>
@@ -300,7 +300,7 @@ export function EventsPage() {
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-3 rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-danger-solid px-4 py-2 text-sm font-semibold text-danger-ink hover:bg-danger-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             Try again
           </button>
@@ -319,7 +319,7 @@ export function EventsPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-4 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               Show all upcoming events
             </button>

@@ -102,9 +102,9 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
         }
       }}
     >
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-card">
-        <div className="flex items-start justify-between border-b border-border px-6 py-4">
-          <div>
+      <div className="flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-card sm:max-w-md">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border px-4 py-4 sm:px-6">
+          <div className="min-w-0">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
               {event.code}
             </p>
@@ -117,7 +117,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
             disabled={isSubmitting}
             onClick={onClose}
             aria-label="Close booking modal"
-            className="rounded-lg p-1.5 text-ink-muted hover:bg-surface-subtle hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <svg
               className="h-5 w-5"
@@ -132,14 +132,14 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-6">
+        <form onSubmit={handleSubmit} noValidate className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
           <div className="rounded-xl border border-border bg-surface-subtle p-3.5 text-sm">
-            <p className="font-bold text-ink">{event.name}</p>
-            <p className="mt-1 text-ink-muted">{event.venue}</p>
+            <p className="break-words font-bold text-ink">{event.name}</p>
+            <p className="mt-1 break-words text-ink-muted">{event.venue}</p>
             <p className="mt-0.5 tabular-nums text-xs text-ink-muted">
               {formatLocalDateTime(event.dateTime)}
             </p>
-            <div className="mt-2.5 flex items-center justify-between border-t border-dashed border-border pt-2.5 text-xs">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-border pt-2.5 text-xs">
               <span className="font-medium text-ink-muted">
                 Price per ticket:{' '}
                 <strong className="tabular-nums text-ink">
@@ -179,7 +179,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
               }}
               aria-invalid={Boolean(validationError)}
               aria-describedby={validationError ? 'booking-tickets-error' : undefined}
-              className="mt-1.5 w-full rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-sm tabular-nums text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-sm tabular-nums text-ink focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
             />
             {validationError && (
               <p id="booking-tickets-error" className="mt-1.5 text-xs font-medium text-danger">
@@ -188,19 +188,19 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
             )}
           </div>
 
-          <div className="flex items-center justify-between rounded-xl bg-surface-subtle px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-xl bg-surface-subtle px-4 py-3">
             <span className="text-sm font-semibold text-ink-muted">Estimated total</span>
             <span className="tabular-nums text-lg font-extrabold text-ink">
               {previewTotalCents !== null ? formatPriceFromCents(previewTotalCents) : '—'}
             </span>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-1">
+          <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center sm:justify-end">
             <button
               type="button"
               disabled={isSubmitting}
               onClick={onClose}
-              className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:w-auto"
             >
               Cancel
             </button>
@@ -208,7 +208,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
               ref={submitButtonRef}
               type="submit"
               disabled={isSubmitting}
-              className="rounded-xl bg-accent px-5 py-2 text-sm font-semibold text-accent-ink shadow-xs hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-accent px-5 py-2 text-sm font-semibold text-accent-ink shadow-xs hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:w-auto"
             >
               {isSubmitting ? 'Confirming...' : 'Confirm booking'}
             </button>

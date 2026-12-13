@@ -47,7 +47,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
           </span>
         </div>
 
-        <h2 className="mt-3 line-clamp-2 min-h-[2.6em] text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
+        <h2 className="mt-3 line-clamp-2 min-h-[2.6em] break-words text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
           {event.name}
         </h2>
 
@@ -69,7 +69,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
               />
               <circle cx="12" cy="11" r="2.2" />
             </svg>
-            <dd className="font-medium text-ink">{event.venue}</dd>
+            <dd className="min-w-0 break-words font-medium text-ink">{event.venue}</dd>
           </div>
 
           <div className="flex items-start gap-2">

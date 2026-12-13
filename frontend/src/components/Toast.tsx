@@ -121,7 +121,7 @@ function ToastCard({ toast, onDismiss }: ToastCardProps) {
       onMouseLeave={handleMouseLeave}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      className="toast-enter pointer-events-auto relative overflow-visible rounded-2xl border border-border bg-surface-raised p-4 shadow-card"
+      className="toast-enter pointer-events-auto relative overflow-hidden rounded-2xl border border-border bg-surface-raised p-4 shadow-card"
     >
       <div className="flex items-start gap-3">
         <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-success-surface text-success">
@@ -186,7 +186,7 @@ function ToastCard({ toast, onDismiss }: ToastCardProps) {
           type="button"
           aria-label="Dismiss"
           onClick={() => onDismiss(toast.id)}
-          className="shrink-0 rounded-lg p-1 text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="inline-flex h-11 w-11 -mr-2 -mt-2 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <svg
             className="h-4 w-4"
@@ -211,7 +211,7 @@ export function Toast() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed right-4 bottom-4 left-4 z-[60] flex flex-col gap-3 sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-sm"
+      className="pointer-events-none fixed right-4 bottom-4 left-4 z-[60] flex max-h-[calc(100dvh-5rem)] flex-col gap-3 sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-sm"
     >
       {toasts.map((toast) => (
         <ToastCard key={toast.id} toast={toast} onDismiss={dismissToast} />
