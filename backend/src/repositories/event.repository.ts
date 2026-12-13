@@ -18,9 +18,21 @@ export interface CreateEventRecordInput {
 
 export type UpdateEventRecordInput = Partial<CreateEventRecordInput>;
 
+export interface SearchEventsCriteria {
+  now: Date;
+  name?: string;
+  venue?: string;
+  category?: EventCategory;
+  from?: Date;
+  to?: Date;
+  minPrice?: number;
+  maxPrice?: number;
+}
+
 export interface EventRepository {
   create(data: CreateEventRecordInput): Promise<Event>;
   findUpcoming(now: Date): Promise<Event[]>;
+  search(criteria: SearchEventsCriteria): Promise<Event[]>;
   update(id: string, data: UpdateEventRecordInput): Promise<Event>;
   delete(id: string): Promise<void>;
   addSeats(id: string, seats: number): Promise<Event>;
@@ -68,6 +80,48 @@ export function createEventRepository(prisma: PrismaClient): EventRepository {
             gt: now,
           },
         },
+        orderBy: {
+          dateTime: 'asc',
+        },
+      });
+    },
+
+    async search(criteria: SearchEventsCriteria): Promise<Event[]> {
+      const dateTimeFilter: Prisma.DateTimeFilter<'Event'> = { gt: criteria.now };
+      if (criteria.from !== undefined) {
+        dateTimeFilter.gte = criteria.from;
+      }
+      if (criteria.to !== undefined) {
+        dateTimeFilter.lte = criteria.to;
+      }
+
+      const where: Prisma.EventWhereInput = {
+        dateTime: dateTimeFilter,
+      };
+
+      if (criteria.name !== undefined) {
+        where.name = { contains: criteria.name, mode: 'insensitive' };
+      }
+      if (criteria.venue !== undefined) {
+        where.venue = { contains: criteria.venue, mode: 'insensitive' };
+      }
+      if (criteria.category !== undefined) {
+        where.category = criteria.category;
+      }
+
+      if (criteria.minPrice !== undefined || criteria.maxPrice !== undefined) {
+        const priceFilter: Prisma.IntFilter<'Event'> = {};
+        if (criteria.minPrice !== undefined) {
+          priceFilter.gte = criteria.minPrice;
+        }
+        if (criteria.maxPrice !== undefined) {
+          priceFilter.lte = criteria.maxPrice;
+        }
+        where.price = priceFilter;
+      }
+
+      return prisma.event.findMany({
+        where,
         orderBy: {
           dateTime: 'asc',
         },

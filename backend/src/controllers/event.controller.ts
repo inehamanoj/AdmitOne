@@ -1,21 +1,31 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { z } from 'zod';
 import { ValidationError } from '../errors/app.error';
-import { addSeatsSchema, createEventSchema, updateEventSchema } from '../schemas/event.schema';
+import {
+  addSeatsSchema,
+  createEventSchema,
+  searchEventsQuerySchema,
+  updateEventSchema,
+} from '../schemas/event.schema';
 import type { EventService } from '../services/event.service';
 
 export interface EventController {
   create(req: Request, res: Response, next: NextFunction): Promise<void>;
   listUpcoming(req: Request, res: Response, next: NextFunction): Promise<void>;
+  search(req: Request, res: Response, next: NextFunction): Promise<void>;
   update(req: Request, res: Response, next: NextFunction): Promise<void>;
   remove(req: Request, res: Response, next: NextFunction): Promise<void>;
   addSeats(req: Request, res: Response, next: NextFunction): Promise<void>;
 }
 
-function parseBody<T>(schema: z.ZodType<T>, body: unknown): T {
-  const parsed = schema.safeParse(body);
+function parseWithSchema<T>(
+  schema: z.ZodType<T>,
+  input: unknown,
+  fallbackMessage = 'Invalid request body',
+): T {
+  const parsed = schema.safeParse(input);
   if (!parsed.success) {
-    const message = parsed.error.issues[0]?.message ?? 'Invalid request body';
+    const message = parsed.error.issues[0]?.message ?? fallbackMessage;
     throw new ValidationError(message);
   }
   return parsed.data;
@@ -36,7 +46,7 @@ export function createEventController(eventService: EventService): EventControll
   return {
     async create(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const data = parseBody(createEventSchema, req.body);
+        const data = parseWithSchema(createEventSchema, req.body);
         const event = await eventService.createEvent(data);
         res.status(201).json(event);
       } catch (error) {
@@ -53,10 +63,24 @@ export function createEventController(eventService: EventService): EventControll
       }
     },
 
+    async search(req: Request, res: Response, next: NextFunction): Promise<void> {
+      try {
+        const filters = parseWithSchema(
+          searchEventsQuerySchema,
+          req.query,
+          'Invalid search query parameters',
+        );
+        const events = await eventService.searchEvents(filters);
+        res.status(200).json(events);
+      } catch (error) {
+        next(error);
+      }
+    },
+
     async update(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
         const id = getRequiredParam(req, 'id');
-        const data = parseBody(updateEventSchema, req.body);
+        const data = parseWithSchema(updateEventSchema, req.body);
         const event = await eventService.updateEvent(id, data);
         res.status(200).json(event);
       } catch (error) {
@@ -77,7 +101,7 @@ export function createEventController(eventService: EventService): EventControll
     async addSeats(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
         const id = getRequiredParam(req, 'id');
-        const { seats } = parseBody(addSeatsSchema, req.body);
+        const { seats } = parseWithSchema(addSeatsSchema, req.body);
         const event = await eventService.addSeats(id, seats);
         res.status(200).json(event);
       } catch (error) {

@@ -14,6 +14,7 @@ export function createEventRouter(eventController: EventController): Router {
     eventController.create(req, res, next),
   );
   router.get('/', requireAuth, (req, res, next) => eventController.listUpcoming(req, res, next));
+  router.get('/search', requireAuth, (req, res, next) => eventController.search(req, res, next));
   router.put('/:id', requireAuth, requireRole(Role.ADMIN), (req, res, next) =>
     eventController.update(req, res, next),
   );

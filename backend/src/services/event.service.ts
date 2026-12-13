@@ -1,5 +1,9 @@
 import { EventCategory, type Event } from '../generated/prisma/client';
-import type { EventRepository, UpdateEventRecordInput } from '../repositories/event.repository';
+import type {
+  EventRepository,
+  SearchEventsCriteria,
+  UpdateEventRecordInput,
+} from '../repositories/event.repository';
 import type { EventCategoryInput } from '../schemas/event.schema';
 
 const EVENT_CATEGORY_MAP: Record<EventCategoryInput, EventCategory> = {
@@ -21,9 +25,20 @@ export interface CreateEventInput {
 
 export type UpdateEventInput = Partial<CreateEventInput>;
 
+export interface SearchEventsInput {
+  name?: string;
+  venue?: string;
+  category?: EventCategoryInput;
+  from?: Date;
+  to?: Date;
+  minPrice?: number;
+  maxPrice?: number;
+}
+
 export interface EventService {
   createEvent(input: CreateEventInput): Promise<Event>;
   listUpcomingEvents(): Promise<Event[]>;
+  searchEvents(input: SearchEventsInput): Promise<Event[]>;
   updateEvent(id: string, input: UpdateEventInput): Promise<Event>;
   deleteEvent(id: string): Promise<void>;
   addSeats(id: string, seats: number): Promise<Event>;
@@ -54,6 +69,24 @@ export function createEventService(eventRepository: EventRepository): EventServi
      */
     async listUpcomingEvents(): Promise<Event[]> {
       return eventRepository.findUpcoming(new Date());
+    },
+
+    /**
+     * Searches upcoming events matching all provided filter criteria.
+     */
+    async searchEvents(input: SearchEventsInput): Promise<Event[]> {
+      const criteria: SearchEventsCriteria = {
+        now: new Date(),
+      };
+      if (input.name !== undefined) criteria.name = input.name;
+      if (input.venue !== undefined) criteria.venue = input.venue;
+      if (input.category !== undefined) criteria.category = EVENT_CATEGORY_MAP[input.category];
+      if (input.from !== undefined) criteria.from = input.from;
+      if (input.to !== undefined) criteria.to = input.to;
+      if (input.minPrice !== undefined) criteria.minPrice = input.minPrice;
+      if (input.maxPrice !== undefined) criteria.maxPrice = input.maxPrice;
+
+      return eventRepository.search(criteria);
     },
 
     /**
