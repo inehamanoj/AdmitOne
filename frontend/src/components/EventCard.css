@@ -1,0 +1,154 @@
+.ticket-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 340px;
+  height: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--backdrop) 25%, transparent);
+}
+
+/* Subtle paper grain overlay confined to the card surface */
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ticket-card__info {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+}
+
+.ticket-card__perforation {
+  position: relative;
+  z-index: 2;
+  height: 1px;
+  border-top: 1px dotted var(--border);
+}
+
+/* Semicircle cutout notches centred on the perforation */
+.ticket-card__perforation::before,
+.ticket-card__perforation::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 22px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ticket-card__perforation::before {
+  left: -2px;
+  background: radial-gradient(
+    circle at 1px 50%,
+    var(--bg) 9px,
+    var(--border) 9.5px,
+    var(--border) 10.5px,
+    transparent 11px
+  );
+}
+
+.ticket-card__perforation::after {
+  right: -2px;
+  background: radial-gradient(
+    circle at calc(100% - 1px) 50%,
+    var(--bg) 9px,
+    var(--border) 9.5px,
+    var(--border) 10.5px,
+    transparent 11px
+  );
+}
+
+@media (max-width: 639px) {
+  .ticket-card__perforation::before,
+  .ticket-card__perforation::after {
+    width: 9px;
+    height: 16px;
+  }
+
+  .ticket-card__perforation::before {
+    background: radial-gradient(
+      circle at 1px 50%,
+      var(--bg) 6px,
+      var(--border) 6.5px,
+      var(--border) 7.5px,
+      transparent 8px
+    );
+  }
+
+  .ticket-card__perforation::after {
+    background: radial-gradient(
+      circle at calc(100% - 1px) 50%,
+      var(--bg) 6px,
+      var(--border) 6.5px,
+      var(--border) 7.5px,
+      transparent 8px
+    );
+  }
+}
+
+.ticket-card__admission {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px 20px;
+}
+
+.ticket-card__book-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    filter 150ms ease;
+}
+
+.ticket-card__book-btn:not(:disabled):hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+.ticket-card__book-btn:disabled {
+  background-color: var(--surface-subtle);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.ticket-card__book-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-card__book-btn {
+    transition: none;
+  }
+
+  .ticket-card__book-btn:not(:disabled):hover {
+    transform: none;
+  }
+}
