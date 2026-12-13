@@ -9,12 +9,12 @@ export function Navbar() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28] ${
       isActive
-        ? 'bg-[var(--bg-canvas)] text-[var(--ink-primary)]'
-        : 'text-[#E5E0D5] hover:text-white hover:bg-[#292724]'
+        ? 'bg-[#141413] text-[#F8F6F1]'
+        : 'text-[#57534E] hover:text-[#141413] hover:bg-[#EFECE4]'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 bg-[var(--ink-primary)] text-[var(--bg-canvas)] shadow-xs">
+    <header className="sticky top-0 z-30 border-b border-[#DDD7CC] bg-[#F8F6F1]/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
           to="/events"
@@ -27,10 +27,10 @@ export function Navbar() {
             A1
           </span>
           <div className="leading-tight">
-            <span className="block text-base font-bold tracking-tight text-[var(--bg-canvas)]">
+            <span className="block text-base font-bold tracking-tight text-[#141413]">
               AdmitOne
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D6D0C4]">
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78716C]">
               Box Office
             </span>
           </div>
@@ -56,7 +56,7 @@ export function Navbar() {
               className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
                 isAdmin
                   ? 'border-[#F6C8B8] bg-[#FDECE6] text-[#A83515]'
-                  : 'border-[#44403C] bg-[#292524] text-[#E5E0D5]'
+                  : 'border-[#DDD7CC] bg-[#EFECE4] text-[#57534E]'
               }`}
             >
               {user.role}
@@ -65,7 +65,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={logout}
-            className="rounded-lg border border-[#57534E] bg-[#242320] px-3 py-1.5 text-sm font-medium text-[var(--bg-canvas)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[#2E2C28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+            className="rounded-lg border border-[#DDD7CC] bg-white px-3 py-1.5 text-sm font-medium text-[#141413] transition-colors hover:border-[#141413] hover:bg-[#EFECE4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
           >
             Log out
           </button>
@@ -76,7 +76,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-label="Toggle navigation menu"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-[#57534E] bg-[#242320] p-2 text-[var(--bg-canvas)] sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+          className="inline-flex items-center justify-center rounded-lg border border-[#DDD7CC] bg-white p-2 text-[#141413] sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
         >
           <svg
             className="h-5 w-5"
@@ -96,7 +96,7 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#2A2926] bg-[var(--ink-primary)] px-4 py-3 sm:hidden">
+        <div className="border-t border-[#DDD7CC] bg-[#F8F6F1] px-4 py-3 sm:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-1.5">
             <NavLink to="/events" className={navLinkClass} onClick={() => setMenuOpen(false)}>
               Events
@@ -110,13 +110,13 @@ export function Navbar() {
               </NavLink>
             )}
           </nav>
-          <div className="mt-3 flex items-center justify-between border-t border-[#2A2926] pt-3">
+          <div className="mt-3 flex items-center justify-between border-t border-[#DDD7CC] pt-3">
             {user && (
               <span
                 className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
                   isAdmin
                     ? 'border-[#F6C8B8] bg-[#FDECE6] text-[#A83515]'
-                    : 'border-[#44403C] bg-[#292524] text-[#E5E0D5]'
+                    : 'border-[#DDD7CC] bg-[#EFECE4] text-[#57534E]'
                 }`}
               >
                 {user.role}
@@ -128,18 +128,13 @@ export function Navbar() {
                 setMenuOpen(false);
                 logout();
               }}
-              className="rounded-lg border border-[#57534E] bg-[#242320] px-3 py-1.5 text-sm font-medium text-[var(--bg-canvas)] hover:border-[var(--accent-primary)] hover:bg-[#2E2C28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E28]"
+              className="rounded-lg border border-[#DDD7CC] bg-white px-3 py-1.5 text-sm font-medium text-[#141413] hover:bg-[#EFECE4]"
             >
               Log out
             </button>
           </div>
         </div>
       )}
-
-      <div
-        aria-hidden="true"
-        className="navbar-marquee-bulbs pointer-events-none h-2 w-full border-t border-[#2A2926]"
-      />
     </header>
   );
 }

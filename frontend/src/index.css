@@ -63,17 +63,6 @@
   }
 }
 
-.navbar-marquee-bulbs {
-  background-image: repeating-radial-gradient(
-    circle at center,
-    rgba(248, 246, 241, 0.5) 0 1.5px,
-    transparent 2px 18px
-  );
-  background-size: 16px 8px;
-  background-repeat: repeat-x;
-  background-position: center;
-}
-
 .ticket-stub-divider::before,
 .ticket-stub-divider::after {
   content: '';
