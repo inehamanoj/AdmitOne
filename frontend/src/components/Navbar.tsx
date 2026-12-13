@@ -77,7 +77,7 @@ export function Navbar() {
             <span className="block text-base font-bold tracking-tight text-ink">
               AdmitOne
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+            <span className="block text-[11px] font-medium text-ink-muted">
               Box Office
             </span>
           </div>
@@ -100,13 +100,13 @@ export function Navbar() {
         <div className="hidden items-center gap-2.5 sm:flex">
           {user && (
             <span
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                 isAdmin
                   ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
                   : 'border-border bg-surface-subtle text-ink-muted'
               }`}
             >
-              {user.role}
+              {isAdmin ? 'Admin' : 'User'}
             </span>
           )}
           <button
@@ -169,13 +169,13 @@ export function Navbar() {
           <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
             {user && (
               <span
-                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
+                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                   isAdmin
                     ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
                     : 'border-border bg-surface-subtle text-ink-muted'
                 }`}
               >
-                {user.role}
+                {isAdmin ? 'Admin' : 'User'}
               </span>
             )}
             <div className="ml-auto flex items-center gap-2">

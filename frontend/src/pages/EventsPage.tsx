@@ -214,15 +214,12 @@ export function EventsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-            Box Office Schedule
-          </p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-ink">
-            <OptionalEffectBoundary fallback="Upcoming Events">
+      <div>
+        <div className="flex items-baseline justify-between gap-4">
+          <h1 className="text-2xl font-bold tracking-[-0.02em] text-ink">
+            <OptionalEffectBoundary fallback="Events">
               <ShinyText
-                text="Upcoming Events"
+                text="Events"
                 color={shinyBaseColor}
                 shineColor={shinyAccentColor}
                 speed={1.6}
@@ -231,16 +228,15 @@ export function EventsPage() {
               />
             </OptionalEffectBoundary>
           </h1>
-          <div
-            aria-hidden="true"
-            className="mt-2 h-0.5 w-16 bg-highlight"
-          />
+          {!isLoading && !errorMessage && (
+            <p className="shrink-0 tabular-nums text-sm font-medium text-ink-muted">
+              {events.length} {events.length === 1 ? 'event' : 'events'} found
+            </p>
+          )}
         </div>
-        {!isLoading && !errorMessage && (
-          <p className="tabular-nums text-sm font-medium text-ink-muted">
-            {events.length} {events.length === 1 ? 'event' : 'events'} found
-          </p>
-        )}
+        <p className="mt-1 text-sm text-ink-muted">
+          {hasSearched ? 'Search results' : 'Upcoming events'}
+        </p>
       </div>
 
       {bookingSuccess && (
