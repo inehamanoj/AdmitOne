@@ -300,8 +300,10 @@ export function MyBookingsPage() {
                     completeCancelAnimation(booking.id);
                   }
                 }}
-                className={`overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-colors motion-reduce:transition-none ${
-                  isAnimating ? 'booking-card-binning pointer-events-none relative z-20' : ''
+                className={`overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-all duration-200 motion-reduce:transition-none ${
+                  isAnimating
+                    ? 'booking-card-binning pointer-events-none relative z-20'
+                    : 'relative z-10 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:hover:translate-y-0'
                 }`}
               >
                 <div className="flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">

@@ -48,16 +48,16 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg: #f4ede0;
-    --surface: #fcf8f1;
+    --bg: #ffffff;
+    --surface: #ffffff;
     --surface-raised: #ffffff;
-    --surface-subtle: #ede5d6;
-    --ink: #1f1814;
-    --ink-muted: #5b4f46;
-    --border: #8b7d6b;
+    --surface-subtle: #f4f4f5;
+    --ink: #18181b;
+    --ink-muted: #52525b;
+    --border: #8a8a93;
     --accent: #82202e;
     --accent-hover: #661722;
-    --accent-ink: #fcf8f1;
+    --accent-ink: #ffffff;
     --highlight: #7d5a10;
     --danger: #b91c1c;
     --danger-solid: #b91c1c;
@@ -71,11 +71,11 @@
     --success-border: #3b8a5e;
     --success-surface-ink: #14532d;
     --focus-ring: #82202e;
-    --backdrop: rgba(31, 24, 20, 0.58);
-    --aside-bg: #1f1814;
-    --aside-ink: #f5efe4;
-    --aside-ink-muted: #c2b5a6;
-    --aside-border: rgba(245, 239, 228, 0.14);
+    --backdrop: rgba(24, 24, 27, 0.58);
+    --aside-bg: #18181b;
+    --aside-ink: #ffffff;
+    --aside-ink-muted: #a1a1aa;
+    --aside-border: rgba(255, 255, 255, 0.14);
     --badge-concert-bg: #fbeae6;
     --badge-concert-ink: #82202e;
     --badge-concert-border: #c97a70;
@@ -88,8 +88,8 @@
     --badge-theatre-bg: #f3ecf8;
     --badge-theatre-ink: #6b21a8;
     --badge-theatre-border: #a575ca;
-    --card-shadow: 0 1px 0 rgba(31, 24, 20, 0.06), 0 8px 24px rgba(31, 24, 20, 0.07);
-    --card-shadow-hover: 0 1px 0 rgba(31, 24, 20, 0.08), 0 12px 28px rgba(31, 24, 20, 0.11);
+    --card-shadow: 0 1px 2px rgba(24, 24, 27, 0.08), 0 4px 12px rgba(24, 24, 27, 0.08), 0 12px 28px -4px rgba(24, 24, 27, 0.09);
+    --card-shadow-hover: 0 2px 4px rgba(24, 24, 27, 0.09), 0 10px 20px rgba(24, 24, 27, 0.12), 0 20px 38px -6px rgba(24, 24, 27, 0.14);
   }
 
   [data-theme='dark'] {
@@ -134,8 +134,8 @@
     --badge-theatre-bg: #2c1e38;
     --badge-theatre-ink: #e6c8fa;
     --badge-theatre-border: #845aa6;
-    --card-shadow: inset 0 1px 0 rgba(245, 239, 228, 0.08), 0 1px 2px rgba(0, 0, 0, 0.35);
-    --card-shadow-hover: inset 0 1px 0 rgba(245, 239, 228, 0.14), 0 2px 6px rgba(0, 0, 0, 0.45);
+    --card-shadow: inset 0 1px 0 rgba(245, 239, 228, 0.08), 0 4px 14px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.35);
+    --card-shadow-hover: inset 0 1px 0 rgba(245, 239, 228, 0.14), 0 8px 20px rgba(0, 0, 0, 0.55), 0 18px 36px rgba(0, 0, 0, 0.42);
   }
 
   body {
@@ -172,8 +172,8 @@
     z-index: 1;
   }
 
-  /* Warm paper grain overlay using inline SVG feTurbulence */
-  body::before {
+  /* Subtle grain overlay for dark mode only so light mode stays crisp #FFFFFF */
+  [data-theme='dark'] body::before {
     content: '';
     position: fixed;
     inset: 0;

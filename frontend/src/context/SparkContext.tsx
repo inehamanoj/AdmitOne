@@ -11,7 +11,7 @@ const SparkContext = createContext<SparkContextValue>({
   triggerBookingSpark: () => {},
 });
 
-const LIGHT_SPARK_COLORS = ['#82202E', '#1F1814', '#166534', '#7D5A10'];
+const LIGHT_SPARK_COLORS = ['#82202E', '#18181B', '#166534', '#7D5A10'];
 const DARK_SPARK_COLORS = ['#EDA32A', '#F5EFE4', '#4ADE80', '#D4B46A'];
 
 export function SparkProvider({ children }: { children: ReactNode }) {

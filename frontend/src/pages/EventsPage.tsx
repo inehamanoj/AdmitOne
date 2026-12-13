@@ -209,7 +209,7 @@ export function EventsPage() {
     );
   };
 
-  const shinyBaseColor = theme === 'dark' ? '#F5EFE4' : '#1F1814';
+  const shinyBaseColor = theme === 'dark' ? '#F5EFE4' : '#18181B';
   const shinyAccentColor = theme === 'dark' ? '#EDA32A' : '#82202E';
 
   return (

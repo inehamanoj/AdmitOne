@@ -94,7 +94,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
         </dl>
       </div>
 
-      <div className="mt-auto space-y-3.5 border-t border-border px-5 py-4">
+      <div className="mt-auto space-y-3.5 border-t-2 border-dashed border-border px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -132,7 +132,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
   );
 
   return (
-    <article className="group flex min-h-[320px] flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors motion-reduce:transition-none">
+    <article className="group relative z-10 flex min-h-[320px] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <OptionalEffectBoundary
         fallback={<div className="flex flex-1 flex-col">{cardBody}</div>}
       >

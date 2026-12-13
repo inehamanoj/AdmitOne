@@ -227,7 +227,7 @@ export function AdminEventsPage() {
             return (
               <article
                 key={eventItem.id}
-                className="rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors motion-reduce:transition-none"
+                className="relative z-10 rounded-2xl border border-border bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                   <div className="space-y-1.5">
