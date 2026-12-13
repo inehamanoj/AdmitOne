@@ -21,26 +21,33 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
   const eventTimeMs = new Date(event.dateTime).getTime();
   const hasStarted = !Number.isNaN(eventTimeMs) && eventTimeMs <= nowMs;
   const isSoldOut = event.seatsAvailable <= 0;
-  const isLowSeats = event.seatsAvailable > 0 && event.seatsAvailable <= 10;
-
   const isBookingDisabled = hasStarted || isSoldOut;
   const disabledReason = hasStarted ? 'Event started' : isSoldOut ? 'Sold out' : null;
+  const normalizedCategory = event.category.toUpperCase();
+  const categoryDotClass =
+    normalizedCategory === 'THEATRE'
+      ? 'bg-accent'
+      : normalizedCategory === 'CONCERT'
+        ? 'bg-highlight'
+        : 'bg-ink-muted';
 
   const cardBody = (
     <>
       <div className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span
-            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${categoryMeta.badgeClass}`}
-          >
+          <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${categoryDotClass}`}
+              aria-hidden="true"
+            />
             {categoryMeta.label}
           </span>
-          <span className="rounded border border-dashed border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted tabular-nums">
+          <span className="font-mono text-[11px] text-ink-muted tabular-nums">
             {event.code}
           </span>
         </div>
 
-        <h2 className="mt-3 text-lg font-bold leading-snug tracking-tight text-ink">
+        <h2 className="mt-3 line-clamp-2 min-h-[2.6em] text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
           {event.name}
         </h2>
 
@@ -87,8 +94,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
         </dl>
       </div>
 
-      {/* Perforated ticket-stub divider */}
-      <div className="ticket-stub-divider relative space-y-3.5 border-t-2 border-dashed border-border bg-surface-subtle px-5 py-4">
+      <div className="mt-auto space-y-3.5 border-t border-border px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -104,15 +110,9 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
               Availability
             </p>
             {isSoldOut ? (
-              <span className="inline-flex items-center rounded-md bg-danger-surface px-2 py-0.5 text-xs font-semibold text-danger-surface-ink ring-1 ring-danger-border">
-                Sold out
-              </span>
+              <p className="text-sm font-semibold text-danger">Sold out</p>
             ) : (
-              <p
-                className={`tabular-nums text-sm font-semibold ${
-                  isLowSeats ? 'text-highlight' : 'text-success'
-                }`}
-              >
+              <p className="tabular-nums text-sm font-semibold text-success">
                 {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'} left
               </p>
             )}
@@ -123,7 +123,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
           type="button"
           disabled={isBookingDisabled}
           onClick={() => onBook(event)}
-          className="w-full rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="inline-flex h-11 w-full items-center justify-center rounded-[4px] bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           {disabledReason ?? 'Book tickets'}
         </button>
@@ -132,9 +132,9 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
   );
 
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-all motion-reduce:transition-none hover:shadow-card-hover">
+    <article className="group flex min-h-[320px] flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors motion-reduce:transition-none">
       <OptionalEffectBoundary
-        fallback={<div className="flex flex-1 flex-col justify-between">{cardBody}</div>}
+        fallback={<div className="flex flex-1 flex-col">{cardBody}</div>}
       >
         <SpotlightCard
           theme={theme}
@@ -143,7 +143,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
           borderGlow={0.85}
           spotlightSize={240}
           flare={false}
-          className="flex flex-1 flex-col justify-between rounded-2xl"
+          className="flex flex-1 flex-col rounded-2xl"
         >
           {cardBody}
         </SpotlightCard>
