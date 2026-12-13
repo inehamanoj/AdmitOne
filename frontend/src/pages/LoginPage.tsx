@@ -72,9 +72,9 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg px-4 py-10 sm:flex sm:items-center sm:justify-center sm:px-6">
-      <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-3xl border border-border bg-surface shadow-card md:grid-cols-5">
-        <aside className="flex flex-col justify-between bg-aside-bg p-8 text-aside-ink md:col-span-2 md:border-r md:border-aside-border">
+    <div className="flex min-h-screen items-center justify-center bg-bg px-4 py-4 sm:px-6 sm:py-10">
+      <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-surface shadow-card sm:rounded-3xl md:grid-cols-5">
+        <aside className="bg-aside-bg px-5 py-4 text-aside-ink md:col-span-2 md:flex md:flex-col md:justify-between md:border-r md:border-aside-border md:p-8">
           <div>
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-black tracking-tighter text-accent-ink">
@@ -82,20 +82,20 @@ export function LoginPage() {
               </span>
               <span className="text-lg font-bold tracking-tight">AdmitOne</span>
             </div>
-            <h1 className="mt-8 text-2xl font-bold leading-tight tracking-tight">
+            <h1 className="mt-2.5 text-base font-bold leading-snug tracking-tight md:mt-8 md:text-2xl md:leading-tight">
               Your front-row pass to live experiences.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-aside-ink-muted">
+            <p className="mt-3 hidden text-sm leading-relaxed text-aside-ink-muted md:block">
               Browse upcoming concerts, conferences, sports, and theatre performances with instant
               seat confirmation.
             </p>
           </div>
-          <p className="mt-8 border-t border-aside-border pt-4 text-xs uppercase tracking-[0.14em] text-aside-ink-muted">
+          <p className="mt-8 hidden border-t border-aside-border pt-4 text-xs uppercase tracking-[0.14em] text-aside-ink-muted md:block">
             Box Office Portal
           </p>
         </aside>
 
-        <section className="p-6 sm:p-10 md:col-span-3">
+        <section className="p-5 sm:p-8 md:col-span-3 md:p-10">
           <h2 className="text-2xl font-bold tracking-tight text-ink">Sign in</h2>
           <p className="mt-1 text-sm text-ink-muted">
             Enter your account credentials to continue.
@@ -119,7 +119,7 @@ export function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4 sm:mt-6 sm:space-y-5">
             <div>
               <label htmlFor="login-email" className="block text-sm font-semibold text-ink">
                 Email
@@ -133,7 +133,7 @@ export function LoginPage() {
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface-raised focus:outline-none focus:ring-2 focus:ring-focus-ring/20"
               />
               {fieldErrors.email && (
                 <p id="login-email-error" className="mt-1.5 text-xs font-medium text-danger">
@@ -168,17 +168,17 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-xs transition-colors motion-reduce:transition-none hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               {isSubmitting ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-ink-muted">
+          <p className="mt-4 text-center text-sm text-ink-muted sm:mt-6">
             Don&apos;t have an account?{' '}
             <Link
               to="/register"
-              className="font-semibold text-accent hover:text-accent-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="inline-flex min-h-11 items-center font-semibold text-accent hover:text-accent-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               Create one
             </Link>

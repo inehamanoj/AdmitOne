@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { listUpcomingEvents, searchEvents } from '../api/events';
 import { BookingModal } from '../components/BookingModal';
@@ -9,6 +9,7 @@ import {
   INITIAL_FILTERS,
   type FilterFormState,
 } from '../components/EventSearchPanel';
+import type { LayoutOutletContext } from '../components/Layout';
 import { OptionalEffectBoundary } from '../components/reactbits/OptionalEffectBoundary';
 import ShinyText from '../components/reactbits/ShinyText';
 import { useTheme } from '../context/ThemeContext';
@@ -29,6 +30,8 @@ function parseDollarsToCents(raw: string): number | null {
 
 export function EventsPage() {
   const { theme } = useTheme();
+  const outletContext = useOutletContext<LayoutOutletContext | undefined>();
+  const mobileSearchOpen = outletContext?.mobileSearchOpen ?? false;
   const [events, setEvents] = useState<EventItem[]>([]);
   const [filters, setFilters] = useState<FilterFormState>(INITIAL_FILTERS);
   const [filterError, setFilterError] = useState<string | null>(null);
@@ -211,10 +214,13 @@ export function EventsPage() {
 
   const shinyBaseColor = theme === 'dark' ? '#F5EFE4' : '#18181B';
   const shinyAccentColor = theme === 'dark' ? '#EDA32A' : '#82202E';
+  const hasActiveFilterValue = Object.values(filters).some((val) => val.trim() !== '');
+  const showSearchOnMobile =
+    mobileSearchOpen || hasSearched || Boolean(filterError) || hasActiveFilterValue;
 
   return (
-    <div className="space-y-6">
-      <div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="hidden sm:block">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-ink">
             <OptionalEffectBoundary fallback="Events">
@@ -263,15 +269,17 @@ export function EventsPage() {
         </div>
       )}
 
-      <EventSearchPanel
-        filters={filters}
-        isLoading={isLoading}
-        filterError={filterError}
-        onChange={setFilters}
-        onSubmit={handleSearch}
-        onRemoveFilter={handleRemoveFilter}
-        onClearAll={handleReset}
-      />
+      <div className={showSearchOnMobile ? 'block' : 'hidden sm:block'}>
+        <EventSearchPanel
+          filters={filters}
+          isLoading={isLoading}
+          filterError={filterError}
+          onChange={setFilters}
+          onSubmit={handleSearch}
+          onRemoveFilter={handleRemoveFilter}
+          onClearAll={handleReset}
+        />
+      </div>
 
       {isLoading ? (
         <div
