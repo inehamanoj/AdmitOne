@@ -57,8 +57,8 @@ async function main(): Promise<void> {
     const events: SeedEventData[] = [
       {
         code: 'EVT-CONCERT-001',
-        name: 'Midnight Symphony Live',
-        venue: 'Grand Philharmonic Hall',
+        name: 'Northbridge Philharmonic: Autumn Nocturnes',
+        venue: 'Meridian Concert Hall',
         category: EventCategory.CONCERT,
         dateTime: offsetDays(7),
         price: 4999,
@@ -66,8 +66,8 @@ async function main(): Promise<void> {
       },
       {
         code: 'EVT-CONF-001',
-        name: 'Cloud Architecture Summit',
-        venue: 'Metro Convention Center',
+        name: 'Cloudcraft Engineering Conference',
+        venue: 'Harborview Convention Centre',
         category: EventCategory.CONFERENCE,
         dateTime: offsetDays(14),
         price: 12900,
@@ -75,8 +75,8 @@ async function main(): Promise<void> {
       },
       {
         code: 'EVT-SPORTS-001',
-        name: 'City Derby Finals',
-        venue: 'National Stadium',
+        name: 'Westport Rovers vs. Eastgate United',
+        venue: 'Crownbridge Stadium',
         category: EventCategory.SPORTS,
         dateTime: offsetDays(21),
         price: 7500,
@@ -84,8 +84,8 @@ async function main(): Promise<void> {
       },
       {
         code: 'EVT-THEATRE-001',
-        name: 'The Glass Horizon',
-        venue: 'Royal Playhouse',
+        name: 'Lanterns on Briar Street',
+        venue: 'Alderwick Theatre',
         category: EventCategory.THEATRE,
         dateTime: offsetDays(30),
         price: 8500,
@@ -93,8 +93,8 @@ async function main(): Promise<void> {
       },
       {
         code: 'EVT-PAST-001',
-        name: 'Winter Indie Showcase',
-        venue: 'Harbor Stage',
+        name: 'Maren Solberg Quartet: Acoustic Evening',
+        venue: 'Crescent Concert Hall',
         category: EventCategory.CONCERT,
         dateTime: offsetDays(-7),
         price: 3500,
@@ -102,8 +102,8 @@ async function main(): Promise<void> {
       },
       {
         code: 'EVT-SOLDOUT-001',
-        name: 'Championship Gala Night',
-        venue: 'Premier Arena',
+        name: 'The Velvet Compass: A New Musical',
+        venue: 'Bramwell Grand Theatre',
         category: EventCategory.THEATRE,
         dateTime: offsetDays(10),
         price: 9500,
