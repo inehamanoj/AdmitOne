@@ -213,6 +213,10 @@ export function EventsPage() {
               />
             </OptionalEffectBoundary>
           </h1>
+          <div
+            aria-hidden="true"
+            className="mt-2 h-0.5 w-16 bg-[var(--accent-primary)]"
+          />
         </div>
         {!isLoading && !errorMessage && (
           <p className="tabular-nums text-sm font-medium text-[#57534E]">

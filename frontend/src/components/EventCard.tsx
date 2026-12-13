@@ -33,7 +33,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
           >
             {categoryMeta.label}
           </span>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#78716C]">
+          <span className="rounded border border-dashed border-[#CFC8B9] bg-[#FAF8F4] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#57534E] tabular-nums">
             {event.code}
           </span>
         </div>
@@ -86,10 +86,10 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
       </div>
 
       {/* Perforated ticket-stub divider */}
-      <div className="relative space-y-3.5 border-t border-dashed border-[#DDD7CC] bg-[#FAF8F4] px-5 py-4">
+      <div className="ticket-stub-divider relative space-y-3.5 border-t-2 border-dashed border-[#CFC8B9] bg-[#FAF8F4] px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
               Admission
             </p>
             <p className="tabular-nums text-lg font-extrabold text-[#141413]">
@@ -98,7 +98,7 @@ export function EventCard({ event, nowMs, onBook }: EventCardProps) {
           </div>
 
           <div className="text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
               Availability
             </p>
             {isSoldOut ? (

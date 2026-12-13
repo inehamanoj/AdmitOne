@@ -24,6 +24,76 @@
       'Segoe UI',
       sans-serif;
   }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Warm paper grain overlay using inline SVG feTurbulence */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper-noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* Faint diagonal ticket-stub stripe accent in the top-right corner only */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(42vw, 440px);
+    height: min(42vh, 360px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--ink-primary) 0 1px,
+      transparent 1px 12px
+    );
+    -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 72%);
+  }
+}
+
+.navbar-marquee-bulbs {
+  background-image: repeating-radial-gradient(
+    circle at center,
+    rgba(248, 246, 241, 0.5) 0 1.5px,
+    transparent 2px 18px
+  );
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.ticket-stub-divider::before,
+.ticket-stub-divider::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ticket-stub-divider::before {
+  left: -10px;
+}
+
+.ticket-stub-divider::after {
+  right: -10px;
 }
 
 .tabular-nums {
