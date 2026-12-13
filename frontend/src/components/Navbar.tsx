@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../hooks/useAuth';
@@ -54,9 +54,35 @@ export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: Navba
   const { user, isAdmin, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const isDark = theme === 'dark';
   const themeToggleLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && mobileMenuRef.current?.contains(event.target)) {
+        return;
+      }
+      setMenuOpen(false);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/95 backdrop-blur transition-colors motion-reduce:transition-none">
@@ -114,7 +140,7 @@ export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: Navba
           </button>
         </div>
 
-        <div className="flex items-center gap-2 sm:hidden">
+        <div ref={mobileMenuRef} className="relative flex items-center gap-2 sm:hidden">
           <button
             type="button"
             aria-label="Search events"
@@ -143,6 +169,7 @@ export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: Navba
           </button>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-expanded={menuOpen}
             aria-label="Toggle navigation menu"
@@ -164,46 +191,60 @@ export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: Navba
               )}
             </svg>
           </button>
-        </div>
-      </div>
 
-      {menuOpen && (
-        <div className="border-t border-border bg-bg px-4 py-3 sm:hidden">
-          <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={themeToggleLabel}
-              className="inline-flex min-h-11 w-full items-center justify-between rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors motion-reduce:transition-none hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          {menuOpen && (
+            <div
+              role="menu"
+              aria-label="Mobile menu"
+              className={`absolute right-0 top-full z-40 mt-2.5 w-56 rounded-2xl border p-2 backdrop-blur-xl backdrop-saturate-150 ${
+                isDark
+                  ? 'border-white/10 bg-[rgba(38,35,46,0.72)] shadow-[0_22px_44px_-16px_rgba(0,0,0,0.8),0_6px_16px_-8px_rgba(0,0,0,0.5)]'
+                  : 'border-black/10 bg-[rgba(240,240,243,0.82)] shadow-[0_22px_44px_-16px_rgba(24,24,27,0.3),0_6px_16px_-10px_rgba(24,24,27,0.16)]'
+              }`}
             >
-              <span>Theme: {isDark ? 'Dark' : 'Light'}</span>
-              <ThemeIcon isDark={isDark} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                logout();
-              }}
-              className="inline-flex min-h-11 w-full items-center justify-between rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors motion-reduce:transition-none hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-            >
-              <span>Log out</span>
-              {user && (
-                <span
-                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${
-                    isAdmin
-                      ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
-                      : 'border-border bg-surface-subtle text-ink-muted'
+              <div className="flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={toggleTheme}
+                  aria-label={themeToggleLabel}
+                  className={`inline-flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
+                    isDark ? 'hover:bg-white/10' : 'hover:bg-black/5'
                   }`}
                 >
-                  {isAdmin ? 'Admin' : 'User'}
-                </span>
-              )}
-            </button>
-          </div>
+                  <span>Theme: {isDark ? 'Dark' : 'Light'}</span>
+                  <ThemeIcon isDark={isDark} />
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    logout();
+                  }}
+                  className={`inline-flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
+                    isDark ? 'hover:bg-white/10' : 'hover:bg-black/5'
+                  }`}
+                >
+                  <span>Log out</span>
+                  {user && (
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${
+                        isAdmin
+                          ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
+                          : 'border-border bg-surface-subtle text-ink-muted'
+                      }`}
+                    >
+                      {isAdmin ? 'Admin' : 'User'}
+                    </span>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </header>
   );
 }
