@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { bookEvent } from '../api/bookings';
 import { ApiError } from '../api/client';
+import { useToast } from '../context/ToastContext';
 import type { BookingItem, EventItem } from '../types/api';
 import { formatLocalDateTime, formatPriceFromCents } from '../utils/format';
 
@@ -11,6 +12,7 @@ interface BookingModalProps {
 }
 
 export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
+  const { showToast } = useToast();
   const [ticketsInput, setTicketsInput] = useState('1');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -65,6 +67,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
     setIsSubmitting(true);
     try {
       const booking = await bookEvent(event.id, tickets);
+      showToast({ eventName: event.name, tickets });
       onBooked(booking, event);
     } catch (err: unknown) {
       if (err instanceof ApiError) {
