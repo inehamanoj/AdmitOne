@@ -25,7 +25,7 @@ export function Layout() {
   const { theme } = useTheme();
 
   const isDark = theme === 'dark';
-  const highlightColor = isDark ? '#dc2626' : '#b91c1c';
+  const highlightColor = '#82202e';
 
   const footerItems: PillNavItem[] = [
     { label: 'Events', href: '/events' },
