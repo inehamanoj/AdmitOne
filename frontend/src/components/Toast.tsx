@@ -211,7 +211,7 @@ export function Toast() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed right-4 bottom-4 left-4 z-[60] flex max-h-[calc(100dvh-5rem)] flex-col gap-3 sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-sm"
+      className="pointer-events-none fixed right-4 bottom-20 left-4 z-[60] flex max-h-[calc(100dvh-9rem)] flex-col gap-3 sm:right-6 sm:bottom-20 sm:left-auto sm:w-full sm:max-w-sm"
     >
       {toasts.map((toast) => (
         <ToastCard key={toast.id} toast={toast} onDismiss={dismissToast} />
