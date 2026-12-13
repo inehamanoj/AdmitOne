@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../hooks/useAuth';
@@ -52,6 +53,7 @@ function ThemeIcon({ isDark }: { isDark: boolean }) {
 export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: NavbarProps) {
   const { user, isAdmin, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const isDark = theme === 'dark';
   const themeToggleLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme';
@@ -61,6 +63,7 @@ export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: Navba
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6 sm:py-3">
         <Link
           to="/events"
+          onClick={() => setMenuOpen(false)}
           className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <span
@@ -79,34 +82,10 @@ export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: Navba
           </div>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <button
-            type="button"
-            aria-label="Search events"
-            aria-expanded={mobileSearchOpen}
-            onClick={() => onMobileSearchToggle?.()}
-            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors motion-reduce:transition-none sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
-              mobileSearchOpen
-                ? 'border-accent bg-accent text-accent-ink'
-                : 'border-border bg-surface text-ink hover:bg-surface-subtle'
-            }`}
-          >
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path strokeLinecap="round" d="m20 20-3.5-3.5" />
-            </svg>
-          </button>
-
+        <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
           {user && (
             <span
-              className={`hidden min-[480px]:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                 isAdmin
                   ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
                   : 'border-border bg-surface-subtle text-ink-muted'
@@ -134,7 +113,97 @@ export function Navbar({ mobileSearchOpen = false, onMobileSearchToggle }: Navba
             Log out
           </button>
         </div>
+
+        <div className="flex items-center gap-2 sm:hidden">
+          <button
+            type="button"
+            aria-label="Search events"
+            aria-expanded={mobileSearchOpen}
+            onClick={() => {
+              setMenuOpen(false);
+              onMobileSearchToggle?.();
+            }}
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
+              mobileSearchOpen
+                ? 'border-accent bg-accent text-accent-ink'
+                : 'border-border bg-surface text-ink hover:bg-surface-subtle'
+            }`}
+          >
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path strokeLinecap="round" d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-label="Toggle navigation menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-ink transition-colors motion-reduce:transition-none hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          >
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              aria-hidden="true"
+            >
+              {menuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
+
+      {menuOpen && (
+        <div className="border-t border-border bg-bg px-4 py-3 sm:hidden">
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeToggleLabel}
+              className="inline-flex min-h-11 w-full items-center justify-between rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors motion-reduce:transition-none hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            >
+              <span>Theme: {isDark ? 'Dark' : 'Light'}</span>
+              <ThemeIcon isDark={isDark} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                logout();
+              }}
+              className="inline-flex min-h-11 w-full items-center justify-between rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors motion-reduce:transition-none hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            >
+              <span>Log out</span>
+              {user && (
+                <span
+                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${
+                    isAdmin
+                      ? 'border-badge-concert-border bg-badge-concert-bg text-badge-concert-ink'
+                      : 'border-border bg-surface-subtle text-ink-muted'
+                  }`}
+                >
+                  {isAdmin ? 'Admin' : 'User'}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

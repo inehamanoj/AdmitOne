@@ -25,7 +25,7 @@ export function Layout() {
   const { theme } = useTheme();
 
   const isDark = theme === 'dark';
-  const highlightColor = isDark ? '#eda32a' : '#82202e';
+  const highlightColor = isDark ? '#dc2626' : '#b91c1c';
 
   const footerItems: PillNavItem[] = [
     { label: 'Events', href: '/events' },
@@ -59,9 +59,10 @@ export function Layout() {
           theme={isDark ? 'dark' : 'light'}
           itemStyle="pill"
           hoverEffect="fill"
-          indicator="dot"
+          indicator="pill"
           bounce={0.1}
           highlightColor={highlightColor}
+          highlightTextColor="#ffffff"
           collapse="never"
           ariaLabel="Footer navigation"
           className="pointer-events-auto"
